@@ -22,7 +22,7 @@ const linguagens = {
 
 const nomesProjetos = {
   'publicai-monitor-web': 'PublicAI Monitor Web',
-  'publicai-monitor-api': 'PublicAI Monitor API',
+  'site-corrida-de-rua': 'Eixo Run',
   'agenda-barbearia': 'Agenda Barbearia',
   'app-minha-compras': 'App Minha Compras',
   'site-lojafit': 'Site Loja Fit',
@@ -31,7 +31,7 @@ const nomesProjetos = {
 
 const descricoesProjetos = {
   'publicai-monitor-web': 'Interface para acompanhar licitações públicas e encontrar oportunidades.',
-  'publicai-monitor-api': 'Serviço que resume licitações públicas com inteligência artificial.',
+  'site-corrida-de-rua': 'Site de corrida de rua com inscrição online, pagamento e ranking.',
   'agenda-barbearia': 'Sistema de agendamento que organiza horários de uma barbearia.',
   'app-minha-compras': 'Aplicativo para acompanhar compras feitas no cartão de crédito.',
   'site-lojafit': 'Loja virtual de produtos fitness.',
