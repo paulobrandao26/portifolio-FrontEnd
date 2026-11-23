@@ -23,7 +23,7 @@ const linguagens = {
 const nomesProjetos = {
   'publicai-monitor-web': 'PublicAI Monitor Web',
   'site-corrida-de-rua': 'Eixo Run',
-  'agenda-barbearia': 'Agenda Barbearia',
+  'alerta-validade': 'Validade Certa',
   'app-minha-compras': 'App Minha Compras',
   'site-lojafit': 'Site Loja Fit',
   'break-eventos': 'Break Eventos',
@@ -32,7 +32,7 @@ const nomesProjetos = {
 const descricoesProjetos = {
   'publicai-monitor-web': 'Interface para acompanhar licitações públicas e encontrar oportunidades.',
   'site-corrida-de-rua': 'Site de corrida de rua com inscrição online, pagamento e ranking.',
-  'agenda-barbearia': 'Sistema de agendamento que organiza horários de uma barbearia.',
+  'alerta-validade': 'Avisa o mercadinho sobre produtos vencidos ou perto de vencer. A IA lê a data de validade pela foto.',
   'app-minha-compras': 'Aplicativo para acompanhar compras feitas no cartão de crédito.',
   'site-lojafit': 'Loja virtual de produtos fitness.',
   'break-eventos': 'Calendário de eventos de breaking no Brasil, com foco em Recife.',
