@@ -26,7 +26,7 @@ const nomesProjetos = {
   'alerta-validade': 'Validade Certa',
   'app-minha-compras': 'App Minha Compras',
   'site-lojafit': 'Site Loja Fit',
-  'break-eventos': 'Break Eventos',
+  'assistente-parceiros-rag': 'Assistente RAG de Parceiros',
 };
 
 const descricoesProjetos = {
@@ -35,7 +35,7 @@ const descricoesProjetos = {
   'alerta-validade': 'Avisa o mercadinho sobre produtos vencidos ou perto de vencer. A IA lê a data de validade pela foto.',
   'app-minha-compras': 'Aplicativo para acompanhar compras feitas no cartão de crédito.',
   'site-lojafit': 'Loja virtual de produtos fitness.',
-  'break-eventos': 'Calendário de eventos de breaking no Brasil, com foco em Recife.',
+  'assistente-parceiros-rag': 'Assistente com IA que responde dúvidas de restaurantes parceiros sobre repasses, buscando nos documentos certos.',
 };
 
 function nomeLegivel(nome) {
