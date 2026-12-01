@@ -687,6 +687,40 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
   .logo { margin-right: 4px; }
 }
 
+/* Seletor de idioma PT | EN */
+.idioma {
+  display: flex;
+  margin-left: 4px;
+  padding: 2px;
+  border: var(--borda);
+  border-radius: 999px;
+}
+.idioma button {
+  min-width: 40px;
+  min-height: 34px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--tinta);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.idioma button[aria-pressed="true"] { background: var(--amarelo); }
+.idioma button:hover { background: var(--amarelo); }
+.idioma button:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+@media (max-width: 420px) {
+  .idioma button { min-width: 34px; padding: 0 6px; font-size: 0.74rem; }
+}
+@media (max-width: 370px) {
+  .topo { padding-left: 10px; gap: 2px; }
+  .topo__nav a { padding: 6px 7px; font-size: 0.78rem; }
+  .logo { font-size: 0.95rem; }
+  .idioma { margin-left: 2px; }
+}
+
 /* ============================================================
    Menos movimento: tudo visível e parado
    ============================================================ */

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de Paulo Brandão, desenvolvedor full stack com projetos em aplicações web, APIs e inteligência artificial.">
+  <meta name="description" data-i18n-attr="content:meta.desc" content="Portfólio de Paulo Brandão, desenvolvedor full stack com projetos em aplicações web, APIs e inteligência artificial.">
   <meta name="theme-color" content="#2f3cff">
   <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 
@@ -23,21 +23,25 @@
     })();
   </script>
 
-  <title>Paulo Brandão | Portfólio Full Stack</title>
+  <title data-i18n="meta.titulo">Paulo Brandão | Portfólio Full Stack</title>
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo</a>
   <div class="progresso" aria-hidden="true"><span></span></div>
   <div class="cursor" aria-hidden="true"></div>
 
   <header class="topo">
-    <a href="#hero" class="logo" aria-label="Paulo Brandão, início">PB<span>.</span></a>
-    <nav class="topo__nav" aria-label="Navegação principal">
-      <a href="#about">Sobre</a>
-      <a href="#projects">Projetos</a>
-      <a href="#contact">Contato</a>
+    <a href="#hero" class="logo" aria-label="Paulo Brandão, início" data-i18n-attr="aria-label:logo.inicio">PB<span>.</span></a>
+    <nav class="topo__nav" aria-label="Navegação principal" data-i18n-attr="aria-label:nav.label">
+      <a href="#about" data-i18n="nav.sobre">Sobre</a>
+      <a href="#projects" data-i18n="nav.projetos">Projetos</a>
+      <a href="#contact" data-i18n="nav.contato">Contato</a>
     </nav>
+    <div class="idioma" role="group" aria-label="Idioma do site" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang-btn="pt" aria-pressed="true" lang="pt-BR" aria-label="Português">PT</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+    </div>
   </header>
 
   <main id="main">
@@ -47,8 +51,8 @@
         <div class="hero__cena">
           <div class="hero__texto">
             <p class="chips" data-hero-intro>
-              <span class="chip chip--branco">Desenvolvedor Full Stack</span>
-              <span class="chip chip--amarelo">Recife, PE</span>
+              <span class="chip chip--branco" data-i18n="hero.cargo">Desenvolvedor Full Stack</span>
+              <span class="chip chip--amarelo" data-i18n="hero.local">Recife, PE</span>
             </p>
 
             <h1 id="hero-title" class="hero__titulo">
@@ -56,16 +60,16 @@
               <span class="linha"><span data-hero-linha>Brandão</span></span>
             </h1>
 
-            <p class="hero__lead" data-hero-intro>Transformo ideias em aplicações web.</p>
+            <p class="hero__lead" data-hero-intro data-i18n="hero.lead">Transformo ideias em aplicações web.</p>
 
             <div class="hero__acoes" data-hero-intro>
-              <a class="botao botao--amarelo" href="#projects">Ver projetos</a>
-              <a class="botao botao--linha" href="assets/curriculo/CurriculoDev.pdf" target="_blank" rel="noopener noreferrer">Abrir currículo</a>
+              <a class="botao botao--amarelo" href="#projects" data-i18n="hero.verProjetos">Ver projetos</a>
+              <a class="botao botao--linha" href="assets/curriculo/CurriculoDev.pdf" target="_blank" rel="noopener noreferrer" data-i18n="hero.curriculo">Abrir currículo</a>
             </div>
           </div>
 
           <figure class="hero__retrato" data-hero-retrato>
-            <img src="./assets/img/eu_ia.png" alt="Ilustração em pixel art de Paulo Brandão programando em um notebook" fetchpriority="high">
+            <img src="./assets/img/eu_ia.png" data-i18n-attr="alt:hero.alt" alt="Ilustração em pixel art de Paulo Brandão programando em um notebook" fetchpriority="high">
           </figure>
         </div>
 
@@ -76,34 +80,34 @@
         <span class="fig fig--4" data-fig data-v="120" aria-hidden="true">;</span>
         <span class="fig fig--5" data-fig data-v="200" aria-hidden="true">*</span>
 
-        <a class="hero__rolar" href="#about" aria-label="Rolar para a próxima seção"><i aria-hidden="true"></i>Role</a>
+        <a class="hero__rolar" href="#about" aria-label="Rolar para a próxima seção" data-i18n-attr="aria-label:hero.rolarLabel"><i aria-hidden="true"></i><span data-i18n="hero.rolar">Role</span></a>
       </section>
     </div>
 
     <!-- SOBRE -->
     <section id="about" class="sobre" aria-labelledby="about-title">
       <div class="sobre__miolo">
-        <h2 id="about-title" class="chip chip--branco sobre__titulo" data-reveal>Sobre mim</h2>
-        <p class="sobre__texto" data-palavras>Estudo Análise e Desenvolvimento de Sistemas e crio sites, aplicativos e projetos de automação. Gosto de entender o problema antes de escolher como resolvê-lo.</p>
+        <h2 id="about-title" class="chip chip--branco sobre__titulo" data-reveal data-i18n="sobre.titulo">Sobre mim</h2>
+        <p class="sobre__texto" data-palavras data-i18n="sobre.texto">Estudo Análise e Desenvolvimento de Sistemas e crio sites, aplicativos e projetos de automação. Gosto de entender o problema antes de escolher como resolvê-lo.</p>
 
         <ul class="minis">
-          <li class="mini mini--rosa" data-reveal><b>Sites</b><span>como a Loja Fit</span></li>
-          <li class="mini mini--menta" data-reveal><b>Aplicativos</b><span>como o Minha Compras</span></li>
-          <li class="mini mini--azul" data-reveal><b>Automação</b><span>como o PublicAI Monitor</span></li>
+          <li class="mini mini--rosa" data-reveal><b data-i18n="sobre.sites">Sites</b><span data-i18n="sobre.sitesEx">como a Loja Fit</span></li>
+          <li class="mini mini--menta" data-reveal><b data-i18n="sobre.apps">Aplicativos</b><span data-i18n="sobre.appsEx">como o Minha Compras</span></li>
+          <li class="mini mini--azul" data-reveal><b data-i18n="sobre.auto">Automação</b><span data-i18n="sobre.autoEx">como o PublicAI Monitor</span></li>
         </ul>
 
         <div class="sobre__rodape" data-reveal>
           <figure class="sobre__foto">
-            <img src="./assets/img/eu_ia.png" alt="Foto de perfil de Paulo Brandão" loading="lazy">
+            <img src="./assets/img/eu_ia.png" alt="Foto de perfil de Paulo Brandão" data-i18n-attr="alt:sobre.fotoAlt" loading="lazy">
           </figure>
           <a class="botao botao--branco" href="https://github.com/paulobrandao26" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="botao botao--branco" href="assets/curriculo/CurriculoDev.pdf" target="_blank" rel="noopener noreferrer">Currículo</a>
+          <a class="botao botao--branco" href="assets/curriculo/CurriculoDev.pdf" target="_blank" rel="noopener noreferrer" data-i18n="sobre.curriculo">Currículo</a>
         </div>
       </div>
     </section>
 
     <!-- FAIXA DE TECNOLOGIAS: acelera conforme a velocidade da rolagem -->
-    <section class="faixa" aria-label="Tecnologias que uso">
+    <section class="faixa" aria-label="Tecnologias que uso" data-i18n-attr="aria-label:faixa.label">
       <div class="faixa__linha" data-faixa="1">
         <div class="faixa__trilho">
           <span class="pill"><img src="./assets/icons/languages/javascript.svg" alt="">JavaScript</span>
@@ -120,8 +124,8 @@
           <span class="pill"><img src="./assets/icons/languages/css.svg" alt="">CSS</span>
           <span class="pill"><img src="./assets/icons/languages/github.svg" alt="">Git</span>
           <span class="pill">APIs</span>
-          <span class="pill">Automação</span>
-          <span class="pill">IA</span>
+          <span class="pill" data-i18n="faixa.auto">Automação</span>
+          <span class="pill" data-i18n="faixa.ia">IA</span>
         </div>
       </div>
     </section>
@@ -130,11 +134,11 @@
     <section id="projects" class="projetos" aria-labelledby="projects-title">
       <div class="projetos__pin">
         <div class="projetos__cabeca">
-          <h2 id="projects-title" class="projetos__titulo">Projetos</h2>
-          <p class="projetos__dica">Alguns projetos que desenvolvi. <span class="so-toque">Deslize para o lado.</span></p>
+          <h2 id="projects-title" class="projetos__titulo" data-i18n="proj.titulo">Projetos</h2>
+          <p class="projetos__dica"><span data-i18n="proj.dica">Alguns projetos que desenvolvi.</span> <span class="so-toque" data-i18n="proj.deslize">Deslize para o lado.</span></p>
         </div>
 
-        <div class="trilho" id="trilho" tabindex="0" aria-label="Lista de projetos">
+        <div class="trilho" id="trilho" tabindex="0" aria-label="Lista de projetos" data-i18n-attr="aria-label:proj.lista">
           <article class="quadro" data-repo="publicai-monitor-web">
             <span class="quadro__num" aria-hidden="true">01</span>
             <div class="quadro__corpo">
@@ -143,7 +147,7 @@
               <p class="quadro__desc" data-desc>Interface para acompanhar licitações públicas e encontrar oportunidades.</p>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/publicai-monitor-web" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a class="botao botao--branco" data-deploy href="https://publicai-monitor-web.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+                <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://publicai-monitor-web.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
               </div>
             </div>
           </article>
@@ -156,7 +160,7 @@
               <p class="quadro__desc" data-desc>Loja virtual de produtos fitness.</p>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/Site-lojaFit" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a class="botao botao--branco" data-deploy href="https://site-loja-fit-da-i2ideias.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+                <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://site-loja-fit-da-i2ideias.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
               </div>
             </div>
           </article>
@@ -169,7 +173,7 @@
               <p class="quadro__desc" data-desc>Avisa o mercadinho sobre produtos vencidos ou perto de vencer. A IA lê a data de validade pela foto.</p>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/alerta-validade" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a class="botao botao--branco" data-deploy href="https://alerta-validade.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+                <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://alerta-validade.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
               </div>
             </div>
           </article>
@@ -177,12 +181,12 @@
           <article class="quadro" data-repo="app-minha-compras">
             <span class="quadro__num" aria-hidden="true">04</span>
             <div class="quadro__corpo">
-              <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/github.svg" alt=""><span data-lang>Repositório público</span></p>
+              <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/github.svg" alt=""><span data-lang data-i18n="proj.repoPublico">Repositório público</span></p>
               <h3 data-name>App Minha Compras</h3>
               <p class="quadro__desc" data-desc>Aplicativo para acompanhar compras feitas no cartão de crédito.</p>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/app-minha-compras" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a class="botao botao--branco" data-deploy href="https://app-minha-compras.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+                <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://app-minha-compras.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
               </div>
             </div>
           </article>
@@ -195,7 +199,7 @@
               <p class="quadro__desc" data-desc>Site de corrida de rua com inscrição online, pagamento e ranking.</p>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/site-corrida-de-rua" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a class="botao botao--branco" data-deploy href="https://site-corrida-de-rua.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+                <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://site-corrida-de-rua.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
               </div>
             </div>
           </article>
@@ -214,7 +218,7 @@
         </div>
 
         <div class="hud" aria-hidden="true">
-          <span class="hud__contador"><b id="hud-atual">01</b> de 06</span>
+          <span class="hud__contador"><b id="hud-atual">01</b> <span data-i18n="hud.de">de</span> <span id="hud-total">06</span></span>
           <span class="hud__barra"><i id="hud-barra"></i></span>
         </div>
       </div>
@@ -223,13 +227,13 @@
     <!-- CONTATO -->
     <section id="contact" class="contato" aria-labelledby="contact-title">
       <div class="contato__miolo">
-        <h2 id="contact-title" class="contato__titulo" data-palavras-titulo>Vamos conversar sobre seu próximo projeto.</h2>
+        <h2 id="contact-title" class="contato__titulo" data-palavras-titulo data-i18n="contato.titulo">Vamos conversar sobre seu próximo projeto.</h2>
 
         <div class="contato__grade">
           <div class="contato__redes" data-reveal>
-            <a class="rede" href="https://www.linkedin.com/in/paulo-brand%C3%A3o-b7386a179/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Paulo Brandão">LinkedIn</a>
-            <a class="rede" href="https://github.com/paulobrandao26" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Paulo Brandão">GitHub</a>
-            <a class="rede" href="https://www.instagram.com/iampauloh_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Paulo Brandão">Instagram</a>
+            <a class="rede" href="https://www.linkedin.com/in/paulo-brand%C3%A3o-b7386a179/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Paulo Brandão" data-i18n-attr="aria-label:contato.linkedin">LinkedIn</a>
+            <a class="rede" href="https://github.com/paulobrandao26" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Paulo Brandão" data-i18n-attr="aria-label:contato.github">GitHub</a>
+            <a class="rede" href="https://www.instagram.com/iampauloh_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Paulo Brandão" data-i18n-attr="aria-label:contato.instagram">Instagram</a>
           </div>
 
           <form id="formulario" class="form" data-reveal action="https://formsubmit.co/paulobrandaohbb@gmail.com" method="POST" novalidate>
@@ -238,23 +242,23 @@
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_captcha" value="false">
 
-            <label for="nome">Nome</label>
-            <input id="nome" name="nome" type="text" placeholder="Digite o seu nome completo" autocomplete="name">
+            <label for="nome" data-i18n="form.nome">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="Digite o seu nome completo" data-i18n-attr="placeholder:form.nomePh" autocomplete="name">
             <span id="erro-nome" class="erro" role="alert"></span>
 
-            <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" placeholder="Digite o seu e-mail" autocomplete="email">
+            <label for="email" data-i18n="form.email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="Digite o seu e-mail" data-i18n-attr="placeholder:form.emailPh" autocomplete="email">
             <span id="erro-email" class="erro" role="alert"></span>
 
-            <label for="assunto">Assunto</label>
-            <input id="assunto" name="assunto" type="text" placeholder="Digite o assunto da mensagem">
+            <label for="assunto" data-i18n="form.assunto">Assunto</label>
+            <input id="assunto" name="assunto" type="text" placeholder="Digite o assunto da mensagem" data-i18n-attr="placeholder:form.assuntoPh">
             <span id="erro-assunto" class="erro" role="alert"></span>
 
-            <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva a sua mensagem aqui..."></textarea>
+            <label for="mensagem" data-i18n="form.mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva a sua mensagem aqui..." data-i18n-attr="placeholder:form.mensagemPh"></textarea>
             <span id="erro-mensagem" class="erro" role="alert"></span>
 
-            <button class="botao botao--amarelo" type="submit">Enviar mensagem</button>
+            <button class="botao botao--amarelo" type="submit" data-i18n="form.enviar">Enviar mensagem</button>
           </form>
         </div>
       </div>
@@ -262,11 +266,12 @@
   </main>
 
   <footer class="rodape">
-    <a href="#hero" class="logo" aria-label="Voltar ao início">PB<span>.</span></a>
-    <span>Desenvolvido por Paulo Brandão, 2026</span>
-    <a class="botao botao--branco" href="#hero">Voltar ao topo</a>
+    <a href="#hero" class="logo" aria-label="Voltar ao início" data-i18n-attr="aria-label:rodape.inicio">PB<span>.</span></a>
+    <span data-i18n="rodape.feito">Desenvolvido por Paulo Brandão, 2026</span>
+    <a class="botao botao--branco" href="#hero" data-i18n="rodape.topo">Voltar ao topo</a>
   </footer>
 
+  <script src="./assets/js/i18n.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>

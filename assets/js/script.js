@@ -20,6 +20,10 @@ const linguagens = {
   HTML: 'html', CSS: 'css', PHP: 'php', 'C#': 'csharp', Go: 'go', Kotlin: 'kotlin', Swift: 'swift',
 };
 
+// Sem o i18n carregado, usa o texto de reserva (padrao) em vez de deixar vazio
+const t = (chave, padrao = '') => (window.i18n && window.i18n.t(chave)) || padrao;
+const linkSeguro = (url) => (/^https?:\/\//i.test(url || '') ? url : null);
+
 const nomesProjetos = {
   'publicai-monitor-web': 'PublicAI Monitor Web',
   'site-corrida-de-rua': 'Eixo Run',
@@ -27,15 +31,6 @@ const nomesProjetos = {
   'app-minha-compras': 'App Minha Compras',
   'site-lojafit': 'Site Loja Fit',
   'assistente-parceiros-rag': 'Assistente RAG de Parceiros',
-};
-
-const descricoesProjetos = {
-  'publicai-monitor-web': 'Interface para acompanhar licitações públicas e encontrar oportunidades.',
-  'site-corrida-de-rua': 'Site de corrida de rua com inscrição online, pagamento e ranking.',
-  'alerta-validade': 'Avisa o mercadinho sobre produtos vencidos ou perto de vencer. A IA lê a data de validade pela foto.',
-  'app-minha-compras': 'Aplicativo para acompanhar compras feitas no cartão de crédito.',
-  'site-lojafit': 'Loja virtual de produtos fitness.',
-  'assistente-parceiros-rag': 'Assistente com IA que responde dúvidas de restaurantes parceiros sobre repasses, buscando nos documentos certos.',
 };
 
 function nomeLegivel(nome) {
@@ -50,10 +45,8 @@ async function carregarPerfil() {
     const resposta = await fetch(`https://api.github.com/users/${USUARIO}`);
     if (!resposta.ok) throw new Error(`GitHub respondeu ${resposta.status}`);
     const perfil = await resposta.json();
-    if (perfil.avatar_url && foto) {
-      foto.src = perfil.avatar_url;
-      foto.alt = `Foto de perfil de ${perfil.name || 'Paulo Brandão'}`;
-    }
+    // o texto alternativo fica com o i18n (data-i18n-attr), aqui só a foto muda
+    if (perfil.avatar_url && foto) foto.src = perfil.avatar_url;
   } catch (erro) {
     console.error('Não foi possível carregar o perfil do GitHub:', erro);
   }
@@ -62,25 +55,37 @@ async function carregarPerfil() {
 function atualizarQuadro(quadro, repositorio) {
   const chave = repositorio.name.toLowerCase();
   quadro.querySelector('[data-name]').textContent = nomeLegivel(repositorio.name);
-  quadro.querySelector('[data-desc]').textContent = descricoesProjetos[chave] || 'Confira este projeto no GitHub.';
-  quadro.querySelector('[data-github]').href = repositorio.html_url;
+  const desc = quadro.querySelector('[data-desc]');
+  desc.dataset.i18n = t(`proj.${chave}`) ? `proj.${chave}` : 'proj.fallback';
+  desc.textContent = t(desc.dataset.i18n, desc.textContent);
+  const github = linkSeguro(repositorio.html_url);
+  if (github) quadro.querySelector('[data-github]').href = github;
 
-  quadro.querySelector('[data-lang]').textContent = repositorio.language || 'Repositório público';
+  const lang = quadro.querySelector('[data-lang]');
+  if (repositorio.language) {
+    delete lang.dataset.i18n;
+    lang.textContent = repositorio.language;
+  } else {
+    lang.dataset.i18n = 'proj.repoPublico';
+    lang.textContent = t('proj.repoPublico', 'Repositório público');
+  }
   quadro.querySelector('[data-lang-icon]').src =
     `./assets/icons/languages/${linguagens[repositorio.language] || 'github'}.svg`;
 
   let deploy = quadro.querySelector('[data-deploy]');
-  if (repositorio.homepage) {
+  const site = linkSeguro(repositorio.homepage);
+  if (site) {
     if (!deploy) {
       deploy = document.createElement('a');
       deploy.className = 'botao botao--branco';
       deploy.dataset.deploy = '';
       deploy.target = '_blank';
       deploy.rel = 'noopener noreferrer';
-      deploy.textContent = 'Ver online';
+      deploy.dataset.i18n = 'proj.online';
+      deploy.textContent = t('proj.online', 'Ver online');
       quadro.querySelector('.quadro__acoes').append(deploy);
     }
-    deploy.href = repositorio.homepage;
+    deploy.href = site;
   } else {
     deploy?.remove();
   }
@@ -112,39 +117,45 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 formulario.addEventListener('submit', function (event) {
   event.preventDefault();
 
-  formulario.querySelectorAll('.erro').forEach((span) => { span.textContent = ''; });
+  formulario.querySelectorAll('.erro').forEach((span) => {
+    span.textContent = '';
+    delete span.dataset.i18n;
+  });
 
   let valido = true;
-  function falhar(campo, erro, mensagem) {
-    erro.textContent = mensagem;
+  // a chave fica no span, então a mensagem troca junto se o idioma mudar
+  function falhar(campo, erro, chave) {
+    erro.dataset.i18n = chave;
+    erro.textContent = t(chave, 'Confira este campo.');
     if (valido) campo.focus();
     valido = false;
   }
 
   const nome = document.querySelector('#nome');
   if (nome.value.trim().length < 3) {
-    falhar(nome, document.querySelector('#erro-nome'), 'O Nome deve ter no mínimo 3 caracteres.');
+    falhar(nome, document.querySelector('#erro-nome'), 'erro.nome');
   }
 
   const email = document.querySelector('#email');
   if (!emailRegex.test(email.value.trim())) {
-    falhar(email, document.querySelector('#erro-email'), 'Digite um e-mail válido.');
+    falhar(email, document.querySelector('#erro-email'), 'erro.email');
   }
 
   const assunto = document.querySelector('#assunto');
   if (assunto.value.trim().length < 5) {
-    falhar(assunto, document.querySelector('#erro-assunto'), 'O Assunto deve ter no mínimo 5 caracteres.');
+    falhar(assunto, document.querySelector('#erro-assunto'), 'erro.assunto');
   }
 
   const mensagem = document.querySelector('#mensagem');
   if (mensagem.value.trim().length === 0) {
-    falhar(mensagem, document.querySelector('#erro-mensagem'), 'A mensagem não pode ser vazia.');
+    falhar(mensagem, document.querySelector('#erro-mensagem'), 'erro.mensagem');
   }
 
   if (valido) {
     const botao = formulario.querySelector('button[type="submit"]');
     botao.disabled = true;
-    botao.textContent = 'Enviando...';
+    botao.dataset.i18n = 'form.enviando';
+    botao.textContent = t('form.enviando', 'Enviando...');
     formulario.submit();
   }
 });
@@ -153,6 +164,8 @@ formulario.addEventListener('submit', function (event) {
 const quadros = [...document.querySelectorAll('.quadro')];
 const hudAtual = document.querySelector('#hud-atual');
 const hudBarra = document.querySelector('#hud-barra');
+const hudTotal = document.querySelector('#hud-total');
+if (hudTotal) hudTotal.textContent = String(quadros.length).padStart(2, '0');
 
 function atualizarHud(progresso) {
   const p = Math.min(1, Math.max(0, progresso));
@@ -183,17 +196,60 @@ function ligarHudNativo() {
   atualizar();
 }
 
+// Lê o texto em palavras, guardando quais pedaços estão em <strong>
+// (ex.: "automação" em negrito seguido de "." vira uma palavra só, com dois pedaços)
+function lerPalavras(el) {
+  const palavras = [];
+  let atual = null;
+  el.childNodes.forEach((no) => {
+    const forte = no.nodeName === 'STRONG';
+    no.textContent.split(/(\s+)/).forEach((parte) => {
+      if (!parte) return;
+      if (/^\s+$/.test(parte)) { atual = null; return; }
+      if (!atual) { atual = []; palavras.push(atual); }
+      atual.push({ texto: parte, forte });
+    });
+  });
+  return palavras;
+}
+
+function montarPalavra(pedacos) {
+  const frag = document.createDocumentFragment();
+  pedacos.forEach(({ texto, forte }) => {
+    if (forte) {
+      const b = document.createElement('strong');
+      b.textContent = texto;
+      frag.append(b);
+    } else {
+      frag.append(document.createTextNode(texto));
+    }
+  });
+  return frag;
+}
+
 function dividirPalavras(el) {
-  const palavras = el.textContent.trim().split(/\s+/);
-  el.innerHTML = palavras.map((p) => `<span class="palavra">${p} </span>`).join('');
+  const palavras = lerPalavras(el);
+  el.replaceChildren();
+  palavras.forEach((pedacos) => {
+    const span = document.createElement('span');
+    span.className = 'palavra';
+    span.append(montarPalavra(pedacos), ' ');
+    el.append(span);
+  });
   return el.querySelectorAll('.palavra');
 }
 
 function dividirComMascara(el) {
-  const palavras = el.textContent.trim().split(/\s+/);
-  el.innerHTML = palavras
-    .map((p) => `<span class="palavra-mascara"><span>${p}</span></span> `)
-    .join('');
+  const palavras = lerPalavras(el);
+  el.replaceChildren();
+  palavras.forEach((pedacos) => {
+    const mascara = document.createElement('span');
+    mascara.className = 'palavra-mascara';
+    const dentro = document.createElement('span');
+    dentro.append(montarPalavra(pedacos));
+    mascara.append(dentro);
+    el.append(mascara, ' ');
+  });
   return el.querySelectorAll('.palavra-mascara > span');
 }
 
@@ -249,13 +305,17 @@ function iniciarEfeitos() {
     .fromTo('[data-hero-intro]', { opacity: 1, y: 0 }, { opacity: 0, y: -50, duration: 0.35, immediateRender: false }, 0);
 
   /* Sobre: as palavras se acendem uma a uma */
-  document.querySelectorAll('[data-palavras]').forEach((paragrafo) => {
+  const tweensPalavras = new Map();
+  function animarPalavras(paragrafo) {
+    const antigo = tweensPalavras.get(paragrafo);
+    if (antigo) { antigo.scrollTrigger?.kill(); antigo.kill(); }
     const palavras = dividirPalavras(paragrafo);
-    gsap.fromTo(palavras, { opacity: 0.14 }, {
+    tweensPalavras.set(paragrafo, gsap.fromTo(palavras, { opacity: 0.14 }, {
       opacity: 1, stagger: 0.12, ease: 'none',
       scrollTrigger: { trigger: paragrafo, start: 'top 82%', end: 'bottom 48%', scrub: true },
-    });
-  });
+    }));
+  }
+  document.querySelectorAll('[data-palavras]').forEach(animarPalavras);
 
   /* Revelações simples */
   gsap.utils.toArray('[data-reveal]').forEach((el) => {
@@ -267,13 +327,23 @@ function iniciarEfeitos() {
 
   /* Título do contato: palavras sobem de dentro de uma máscara */
   const tituloContato = document.querySelector('[data-palavras-titulo]');
-  if (tituloContato) {
+  let tweenTitulo = null;
+  let tituloJaEntrou = false;
+  function animarTituloContato() {
+    if (tweenTitulo) {
+      tituloJaEntrou = tituloJaEntrou || tweenTitulo.progress() > 0;
+      tweenTitulo.scrollTrigger?.kill();
+      tweenTitulo.kill();
+      tweenTitulo = null;
+    }
     const palavras = dividirComMascara(tituloContato);
-    gsap.from(palavras, {
+    if (tituloJaEntrou) return; // já apareceu: o texto novo fica parado no lugar
+    tweenTitulo = gsap.from(palavras, {
       yPercent: 115, duration: 1.1, stagger: 0.07, ease: 'power4.out',
       scrollTrigger: { trigger: tituloContato, start: 'top 80%', once: true },
     });
   }
+  if (tituloContato) animarTituloContato();
 
   /* Faixa de tecnologias: a velocidade acompanha a rolagem */
   prepararFaixa();
@@ -355,6 +425,14 @@ function iniciarEfeitos() {
       });
     });
   }
+
+  /* Troca de idioma: refaz as palavras animadas e recalcula tamanhos */
+  document.addEventListener('idioma', () => {
+    document.querySelectorAll('[data-palavras]').forEach(animarPalavras);
+    if (tituloContato) animarTituloContato();
+    medirFaixas();
+    ScrollTrigger.refresh();
+  });
 
   /* Recalcula as posições quando fontes e imagens terminarem de carregar */
   window.addEventListener('load', () => ScrollTrigger.refresh());
