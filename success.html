@@ -11,27 +11,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/portfolio.css">
-  <title>Mensagem enviada | Paulo Brandão</title>
+  <title data-i18n="sucesso.titulo">Mensagem enviada | Paulo Brandão</title>
 </head>
 <body>
   <header class="topo">
-    <a href="index.html" class="logo" aria-label="Paulo Brandão, início">PB<span>.</span></a>
-    <nav class="topo__nav" aria-label="Navegação principal">
-      <a href="index.html#about">Sobre</a>
-      <a href="index.html#projects">Projetos</a>
-      <a href="index.html#contact">Contato</a>
+    <a href="index.html" class="logo" aria-label="Paulo Brandão, início" data-i18n-attr="aria-label:logo.inicio">PB<span>.</span></a>
+    <nav class="topo__nav" aria-label="Navegação principal" data-i18n-attr="aria-label:nav.label">
+      <a href="index.html#about" data-i18n="nav.sobre">Sobre</a>
+      <a href="index.html#projects" data-i18n="nav.projetos">Projetos</a>
+      <a href="index.html#contact" data-i18n="nav.contato">Contato</a>
     </nav>
+    <div class="idioma" role="group" aria-label="Idioma do site" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang-btn="pt" aria-pressed="true" lang="pt-BR" aria-label="Português">PT</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+    </div>
   </header>
 
   <main id="main" class="sucesso">
-    <h1 class="sucesso__titulo">Mensagem enviada.</h1>
-    <p class="sucesso__texto">Obrigado por entrar em contato. Logo mais eu retorno a sua mensagem.</p>
-    <a class="botao botao--ambar" href="index.html">Voltar para o início</a>
+    <h1 class="sucesso__titulo" data-i18n="sucesso.h1">Mensagem enviada.</h1>
+    <p class="sucesso__texto" data-i18n="sucesso.texto">Obrigado por entrar em contato. Logo mais eu retorno a sua mensagem.</p>
+    <a class="botao botao--amarelo" href="index.html" data-i18n="sucesso.voltar">Voltar para o início</a>
   </main>
 
   <footer class="rodape">
-    <a href="index.html" class="logo" aria-label="Voltar ao início">PB<span>.</span></a>
-    <span>Desenvolvido por Paulo Brandão, 2026</span>
+    <a href="index.html" class="logo" aria-label="Voltar ao início" data-i18n-attr="aria-label:rodape.inicio">PB<span>.</span></a>
+    <span data-i18n="rodape.feito">Desenvolvido por Paulo Brandão, 2026</span>
   </footer>
+
+  <script src="./assets/js/i18n.js"></script>
 </body>
 </html>
