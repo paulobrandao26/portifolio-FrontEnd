@@ -45,19 +45,6 @@ function nomeLegivel(nome) {
   return nome.replace(/[-_]/g, ' ').replace(/\b\w/g, (letra) => letra.toUpperCase());
 }
 
-async function carregarPerfil() {
-  const foto = document.querySelector('.sobre__foto img');
-  try {
-    const resposta = await fetch(`https://api.github.com/users/${USUARIO}`);
-    if (!resposta.ok) throw new Error(`GitHub respondeu ${resposta.status}`);
-    const perfil = await resposta.json();
-    // o texto alternativo fica com o i18n (data-i18n-attr), aqui só a foto muda
-    if (perfil.avatar_url && foto) foto.src = perfil.avatar_url;
-  } catch (erro) {
-    console.error('Não foi possível carregar o perfil do GitHub:', erro);
-  }
-}
-
 function atualizarQuadro(quadro, repositorio) {
   const chave = repositorio.name.toLowerCase();
   quadro.querySelector('[data-name]').textContent = nomeLegivel(repositorio.name);
@@ -114,7 +101,6 @@ async function carregarProjetos() {
   }
 }
 
-carregarPerfil();
 carregarProjetos();
 
 /* ---------- 2) Formulário ---------- */
@@ -260,6 +246,25 @@ function dividirComMascara(el) {
   return el.querySelectorAll('.palavra-mascara > span');
 }
 
+/* Copiar e-mail (funciona com ou sem animações) */
+const botaoEmail = document.querySelector('[data-copiar-email]');
+botaoEmail?.addEventListener('click', async () => {
+  const texto = botaoEmail.querySelector('[data-i18n]');
+  let copiou = true;
+  try {
+    await navigator.clipboard.writeText(botaoEmail.dataset.email);
+  } catch {
+    copiou = false; // sem acesso à área de transferência: mostra o e-mail para a pessoa copiar
+  }
+  texto.textContent = copiou ? t('email.copiado', 'Copiado!') : botaoEmail.dataset.email;
+  botaoEmail.classList.add('is-ok');
+  clearTimeout(botaoEmail.espera);
+  botaoEmail.espera = setTimeout(() => {
+    texto.textContent = t('email.copiar', 'Copiar e-mail');
+    botaoEmail.classList.remove('is-ok');
+  }, copiou ? 1800 : 6000);
+});
+
 function iniciarEfeitos() {
   gsap.registerPlugin(ScrollTrigger);
   window.__animOk = true;
@@ -295,7 +300,11 @@ function iniciarEfeitos() {
     .fromTo('[data-hero-retrato] img', { scale: 1.45 }, { scale: 1.1, duration: 1.7 }, 0.1)
     .fromTo('[data-hero-intro]', { autoAlpha: 0, yPercent: 40 }, { autoAlpha: 1, yPercent: 0, duration: 0.9, stagger: 0.12 }, 0.7)
     // os adesivos "estouram" na tela um depois do outro
-    .fromTo('[data-fig]', { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.8, stagger: 0.09, ease: 'back.out(2.4)' }, 0.9);
+    .fromTo('[data-fig]', { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.8, stagger: 0.09, ease: 'back.out(2.4)' }, 0.9)
+    // os trechos de código aparecem aos poucos ao fundo
+    .from('[data-codigo]', { autoAlpha: 0, duration: 1.4, stagger: 0.06, ease: 'power2.out' }, 0.5)
+    // a anotação e o balão "oi" entram por último
+    .fromTo('[data-nota], [data-oi]', { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.7, stagger: 0.2, ease: 'back.out(2)' }, 1.5);
 
   /* Abertura: saída ao rolar (o nome se abre ao meio) */
   const saida = gsap.timeline({
@@ -309,7 +318,8 @@ function iniciarEfeitos() {
     // cada adesivo sobe numa velocidade diferente (profundidade)
     .to('[data-fig]', { y: (_i, el) => -Number(el.dataset.v) }, 0)
     // some logo no começo da rolagem, antes de chegar perto do logo no topo
-    .fromTo('[data-hero-intro]', { opacity: 1, y: 0 }, { opacity: 0, y: -50, duration: 0.35, immediateRender: false }, 0);
+    .fromTo('[data-hero-intro]', { opacity: 1, y: 0 }, { opacity: 0, y: -50, duration: 0.35, immediateRender: false }, 0)
+    .fromTo('[data-nota], [data-oi]', { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 0);
 
   /* Sobre: as palavras se acendem uma a uma */
   const tweensPalavras = new Map();
@@ -323,6 +333,14 @@ function iniciarEfeitos() {
     }));
   }
   document.querySelectorAll('[data-palavras]').forEach(animarPalavras);
+
+  /* Títulos que saem do desfoque enquanto a seção chega */
+  gsap.utils.toArray('[data-desfoque]').forEach((el) => {
+    gsap.fromTo(el, { filter: 'blur(14px)', opacity: 0.15 }, {
+      filter: 'blur(0px)', opacity: 1, ease: 'none',
+      scrollTrigger: { trigger: el.closest('section') || el, start: 'top 85%', end: 'top 20%', scrub: true },
+    });
+  });
 
   /* Revelações simples */
   gsap.utils.toArray('[data-reveal]').forEach((el) => {
@@ -420,6 +438,18 @@ function iniciarEfeitos() {
     document.querySelectorAll('a, button, input, textarea, .quadro').forEach((el) => {
       el.addEventListener('pointerenter', () => cursor.classList.add('is-hover'));
       el.addEventListener('pointerleave', () => cursor.classList.remove('is-hover'));
+    });
+
+    // trechos de código da abertura fogem um pouco do mouse (os mais "perto" andam mais)
+    const codigos = [...document.querySelectorAll('[data-codigo]')].map((el) => ({
+      x: gsap.quickTo(el, 'x', { duration: 1, ease: 'power3' }),
+      y: gsap.quickTo(el, 'y', { duration: 1, ease: 'power3' }),
+      p: Number(el.dataset.p) || 0.5,
+    }));
+    window.addEventListener('pointermove', (e) => {
+      const dx = e.clientX / window.innerWidth - 0.5;
+      const dy = e.clientY / window.innerHeight - 0.5;
+      codigos.forEach((c) => { c.x(-dx * 70 * c.p); c.y(-dy * 45 * c.p); });
     });
 
     document.querySelectorAll('.hero .botao, .form .botao').forEach((botao) => {

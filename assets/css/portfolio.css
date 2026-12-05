@@ -8,12 +8,17 @@
 :root {
   --tinta: #0e0e14;
   --branco: #ffffff;
-  --azul: #2f3cff;
-  --amarelo: #ffe14a;
-  --lilas: #c8b9ff;
-  --rosa: #ff6fa5;
-  --menta: #5ff0b5;
-  --laranja: #ff8a3d;
+  /* Paleta de 3 cores: escuro (tinta), claro (creme/branco) e um destaque (laranja).
+     Os nomes antigos ficam para não mexer no resto do CSS. */
+  --destaque: #ff6b2c;
+  --creme: #f4efe6;
+  --escuro: #17171f;
+  --azul: var(--escuro);
+  --amarelo: var(--destaque);
+  --lilas: var(--creme);
+  --rosa: var(--destaque);
+  --menta: var(--creme);
+  --laranja: var(--destaque);
 
   --display: "Unbounded", "Arial Black", system-ui, sans-serif;
   --texto: "Instrument Sans", system-ui, sans-serif;
@@ -319,7 +324,15 @@ ul { list-style: none; }
   border-top: 3px solid var(--tinta);
   border-radius: clamp(24px, 4vw, 40px) clamp(24px, 4vw, 40px) 0 0;
 }
-.sobre__miolo { width: 100%; max-width: 860px; margin: 0 auto; }
+.sobre__miolo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(24px, 4vw, 56px);
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
 .sobre__titulo { margin-bottom: 18px; }
 .sobre__texto {
   font-family: var(--display);
@@ -358,16 +371,20 @@ ul { list-style: none; }
 .mini--azul { --c: var(--azul); color: var(--branco); }
 
 .sobre__rodape { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: clamp(22px, 4vw, 36px); }
-.sobre__foto {
-  width: 52px;
-  height: 52px;
-  margin: 0 6px 0 0;
-  overflow: hidden;
-  background: var(--branco);
-  border: var(--borda);
-  border-radius: 50%;
+/* Foto recortada (PNG sem fundo), grande, ao lado dos textos, sem borda.
+   A base da foto some aos poucos para o corte de baixo não ficar reto. */
+.sobre__foto { width: clamp(240px, 28vw, 340px); margin: 0; }
+.sobre__foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
 }
-.sobre__foto img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 899px) {
+  .sobre__miolo { grid-template-columns: 1fr; }
+  .sobre__foto { justify-self: center; width: min(70vw, 280px); }
+}
 
 /* ============================================================
    FAIXA DE TECNOLOGIAS: etiquetas coloridas em movimento
@@ -610,7 +627,7 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
   transition: box-shadow 0.12s, background 0.12s;
 }
 .form input::placeholder, .form textarea::placeholder { color: #6b6b76; }
-.form input:focus, .form textarea:focus { outline: none; background: #fffbe0; box-shadow: 3px 3px 0 var(--tinta); }
+.form input:focus, .form textarea:focus { outline: none; background: #fff4ec; box-shadow: 3px 3px 0 var(--tinta); }
 .erro { min-height: 1.2em; font-size: 0.82rem; font-weight: 700; color: #b00020; }
 .form .botao { align-self: flex-start; margin-top: 10px; }
 
@@ -659,7 +676,9 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
 .anim [data-hero-intro],
 .anim [data-hero-retrato],
 .anim [data-reveal],
-.anim [data-fig] { opacity: 0; }
+.anim [data-fig],
+.anim [data-nota],
+.anim [data-oi] { opacity: 0; }
 
 /* ============================================================
    Celular e telas médias
@@ -749,4 +768,98 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
   .hero-wrap { height: auto; }
   .hero { position: relative; }
   .sobre { margin-top: 0; }
+}
+
+/* ============================================================
+   EFEITOS INSPIRADOS NO deckerj.com
+   ============================================================ */
+
+/* Botão "Copiar e-mail" no topo: mesmo visual do menu */
+.copiar-email {
+  white-space: nowrap;
+  min-height: 46px;
+  padding: 6px 16px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--branco);
+  border: var(--borda);
+  border-radius: 999px;
+  box-shadow: var(--sombra);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, translate 0.15s, box-shadow 0.15s;
+}
+.copiar-email:hover { background: var(--destaque); }
+.copiar-email:active { translate: 2px 2px; box-shadow: 2px 2px 0 var(--tinta); }
+.copiar-email.is-ok { color: var(--branco); background: var(--tinta); }
+.copiar-email:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+@media (max-width: 640px) { .copiar-email { display: none; } }
+
+/* Trechos de código ao fundo da abertura */
+.codigos { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.codigos span {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--branco);
+  opacity: 0.22;
+  animation: derivar 7s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+@keyframes derivar { to { translate: 6px -16px; } }
+
+/* Anotação escrita à mão, com seta para o retrato */
+.nota {
+  position: absolute;
+  z-index: 3;
+  top: -16%;
+  right: 31%;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--destaque);
+  rotate: -6deg;
+}
+.nota svg { width: 48px; height: 42px; margin-top: 10px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Balão "Oi, eu sou o Paulo" com a mão acenando */
+.oi {
+  position: absolute;
+  z-index: 3;
+  top: 66%;
+  right: -3%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--branco);
+  border: var(--borda);
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: var(--sombra);
+  rotate: -4deg;
+}
+.oi__mao { display: inline-block; transform-origin: 70% 75%; animation: acenar 2.6s ease-in-out infinite; }
+@keyframes acenar {
+  0%, 55%, 100% { rotate: 0deg; }
+  10%, 30% { rotate: 18deg; }
+  20%, 40% { rotate: -8deg; }
+}
+
+@media (max-width: 899px) {
+  .nota, .oi { display: none; }
+  .codigos span:nth-child(n + 7) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .codigos span, .oi__mao { animation: none; }
 }
