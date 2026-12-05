@@ -15,6 +15,11 @@ if (!animar) raiz.classList.remove('anim');
 /* ---------- 1) GitHub ---------- */
 const USUARIO = 'paulobrandao26';
 
+// O GitHub às vezes erra a linguagem principal (ex.: scripts de apoio contam mais que o jogo).
+const linguagemCerta = {
+  'voxel-defense': 'JavaScript',
+};
+
 const linguagens = {
   JavaScript: 'javascript', TypeScript: 'typescript', Python: 'python', Java: 'java',
   HTML: 'html', CSS: 'css', PHP: 'php', 'C#': 'csharp', Go: 'go', Kotlin: 'kotlin', Swift: 'swift',
@@ -25,10 +30,11 @@ const t = (chave, padrao = '') => (window.i18n && window.i18n.t(chave)) || padra
 const linkSeguro = (url) => (/^https?:\/\//i.test(url || '') ? url : null);
 
 const nomesProjetos = {
+  'agente-avaliacoes': 'Agente de Avaliações',
   'publicai-monitor-web': 'PublicAI Monitor Web',
   'site-corrida-de-rua': 'Eixo Run',
   'alerta-validade': 'Validade Certa',
-  'app-minha-compras': 'App Minha Compras',
+  'voxel-defense': 'Voxel Defense',
   'site-lojafit': 'Site Loja Fit',
   'assistente-parceiros-rag': 'Assistente RAG de Parceiros',
 };
@@ -62,15 +68,16 @@ function atualizarQuadro(quadro, repositorio) {
   if (github) quadro.querySelector('[data-github]').href = github;
 
   const lang = quadro.querySelector('[data-lang]');
-  if (repositorio.language) {
+  const linguagem = linguagemCerta[chave] || repositorio.language;
+  if (linguagem) {
     delete lang.dataset.i18n;
-    lang.textContent = repositorio.language;
+    lang.textContent = linguagem;
   } else {
     lang.dataset.i18n = 'proj.repoPublico';
     lang.textContent = t('proj.repoPublico', 'Repositório público');
   }
   quadro.querySelector('[data-lang-icon]').src =
-    `./assets/icons/languages/${linguagens[repositorio.language] || 'github'}.svg`;
+    `./assets/icons/languages/${linguagens[linguagem] || 'github'}.svg`;
 
   let deploy = quadro.querySelector('[data-deploy]');
   const site = linkSeguro(repositorio.homepage);
