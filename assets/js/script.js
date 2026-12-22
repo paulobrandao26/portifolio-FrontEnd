@@ -170,6 +170,7 @@ function atualizarHud(progresso) {
 
 /* Card aberto: um por vez, com vídeo e explicação */
 let aberto = null;
+let ultimaTransicao = null;
 let centralizar = (quadro) => {
   quadro.scrollIntoView({ block: 'start', inline: 'center', behavior: 'instant' });
   if (animar) ScrollTrigger.refresh(); // a altura da página mudou
@@ -192,8 +193,8 @@ function tocar(quadro, ligar) {
 }
 
 function abrirQuadro(novo) {
-  const anterior = aberto;
   const mudar = () => {
+    const anterior = aberto;
     aberto = novo;
     [anterior, novo].forEach((quadro) => {
       if (!quadro) return;
@@ -205,13 +206,18 @@ function abrirQuadro(novo) {
       trocarTexto(botao, abre ? 'det.fechar' : 'det.abrir');
       tocar(quadro, abre && !reduzirMovimento);
     });
-    centralizar(novo || anterior);
-    (novo || anterior).querySelector('.quadro__abrir').focus({ preventScroll: true });
+    const alvo = novo || anterior;
+    if (!alvo) return;
+    centralizar(alvo);
+    alvo.querySelector('.quadro__abrir').focus({ preventScroll: true });
   };
   if (!document.startViewTransition || reduzirMovimento) { mudar(); return; }
   quadros.forEach((quadro, i) => { quadro.style.viewTransitionName = `quadro-${i}`; });
-  document.startViewTransition(mudar).finished.finally(() => {
-    quadros.forEach((quadro) => { quadro.style.viewTransitionName = ''; });
+  const transicao = document.startViewTransition(mudar);
+  ultimaTransicao = transicao;
+  transicao.ready.catch(() => {}); // clique rápido em outro card: a nova animação assume
+  transicao.finished.finally(() => {
+    if (transicao === ultimaTransicao) quadros.forEach((quadro) => { quadro.style.viewTransitionName = ''; });
   });
 }
 
