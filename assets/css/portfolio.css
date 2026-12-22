@@ -558,6 +558,159 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
 }
 @media (hover: hover) { .so-toque { display: none; } }
 
+/* ---------- Card aberto: vídeo em cima, explicação embaixo ---------- */
+.quadro { position: relative; min-width: 0; transition: none; }
+.quadro__abrir {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 5px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+/* o card fechado inteiro abre os detalhes; os links ficam por cima */
+.quadro:not(.is-aberto) .quadro__abrir::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.quadro__abrir + .quadro__acoes { position: relative; margin-top: 0; padding-top: 0; }
+.detalhe[hidden] { display: none; }
+
+.trilho:has(.is-aberto) { scroll-snap-type: none; align-items: flex-start; }
+.trilho:has(.is-aberto) .quadro:not(.is-aberto) { flex-basis: 150px; }
+.trilho:has(.is-aberto) .quadro:not(.is-aberto) :is(.quadro__desc, .quadro__acoes) { display: none; }
+.trilho:has(.is-aberto) + .hud { visibility: hidden; }
+
+.quadro.is-aberto {
+  --c: var(--branco);
+  flex-basis: calc(100vw - 2 * var(--margem));
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  scroll-margin-top: 76px;
+  color: var(--tinta);
+  transform: none !important; /* o GSAP inclina o card enquanto ele anda */
+}
+.is-aberto .detalhe { display: contents; }
+.is-aberto :is(.quadro__num, .quadro__desc) { display: none; }
+.is-aberto .quadro__abrir {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  margin: 0;
+  padding: 4px 18px;
+  color: var(--tinta);
+  text-decoration: none;
+  background: var(--branco);
+  border: var(--borda);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--tinta);
+}
+
+/* o mesmo quadro, bem embaçado, preenche o fundo; o vídeo nítido se dissolve nele */
+.detalhe__video {
+  position: relative;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
+  border-bottom: 3px solid var(--tinta);
+}
+.detalhe__video::before {
+  content: "";
+  position: absolute;
+  inset: -50px;
+  background: inherit;
+  filter: blur(26px);
+}
+.detalhe__video video {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+.detalhe__pausar {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--tinta);
+  border: 2px solid var(--branco);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.detalhe__pausar::before { content: ""; display: block; width: 12px; height: 14px; margin: auto; border: solid var(--branco); border-width: 0 4px; }
+.detalhe__pausar.is-parado::before { width: 0; margin-left: 15px; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent var(--branco); height: 0; }
+
+.is-aberto .quadro__corpo {
+  order: 1;
+  flex: none;
+  gap: 6px 16px;
+  padding: 16px;
+  border-bottom: 3px solid var(--tinta);
+}
+.is-aberto h3 { font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
+.is-aberto .quadro__acoes { margin-top: 6px; }
+.is-aberto .quadro__acoes .botao { min-height: 44px; }
+
+.detalhe__blocos { order: 2; display: grid; }
+.detalhe__blocos section { padding: 16px; border-bottom: var(--borda); }
+.detalhe__blocos h4 {
+  width: fit-content;
+  margin: 0 0 10px;
+  padding: 3px 12px;
+  font-family: var(--display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: var(--destaque);
+  border: var(--borda);
+  border-radius: 999px;
+}
+.detalhe__blocos :is(p, li) { font-size: 1rem; font-weight: 500; line-height: 1.45; }
+.detalhe__blocos ol { margin: 0; padding-left: 1.3em; }
+.detalhe__blocos ol li::marker { font-weight: 800; }
+.detalhe__blocos ul:not(.detalhe__tec ul) { padding-left: 1.1em; list-style: disc; }
+.detalhe__blocos li + li { margin-top: 6px; }
+.detalhe__tec ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.detalhe__tec li, .detalhe__tec li + li { margin: 0; padding: 2px 12px; font-size: 0.88rem; font-weight: 700; border: var(--borda); border-radius: 999px; }
+.detalhe__fechar { min-height: 48px; margin: 16px; }
+
+@media (min-width: 900px) {
+  /* a soma das larguras não muda (7 cards de 320px), então a rolagem presa continua certa */
+  .trilho { --aberto: min(1040px, 100vw - 2 * var(--margem)); }
+  .quadro.is-aberto { flex-basis: var(--aberto); }
+  .trilho:has(.is-aberto) .quadro:not(.is-aberto) { flex-basis: calc((7 * 320px - var(--aberto)) / 6); }
+  .anim .projetos__pin:has(.is-aberto) :is(.projetos__cabeca, .hud) { display: none; }
+  .anim .quadro.is-aberto { max-height: calc(100svh - 138px); }
+
+  .detalhe__video video { width: auto; height: clamp(190px, 40svh, 460px); }
+  .is-aberto .quadro__corpo { flex-flow: row wrap; align-items: center; padding: 12px 20px; }
+  .is-aberto .quadro__acoes { margin: 0 0 0 auto; }
+  .detalhe__blocos { grid-template-columns: repeat(3, 1fr); flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--tinta) transparent; }
+  .detalhe__blocos section:nth-child(-n + 2) { border-right: var(--borda); }
+  .detalhe__blocos .detalhe__tec { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding-block: 12px; border-bottom: 0; }
+  .detalhe__tec h4 { margin: 0; }
+  .detalhe__blocos :is(p, li) { font-size: 0.95rem; }
+  .detalhe__fechar { display: none; }
+}
+
+/* o navegador anima o crescer e o encolher dos cards */
+::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: cover; object-position: top; overflow: clip; }
+
 /* ============================================================
    CONTATO: bloco rosa, o fecho de cor do site
    ============================================================ */

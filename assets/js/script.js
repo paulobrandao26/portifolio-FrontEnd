@@ -18,6 +18,7 @@ const USUARIO = 'paulobrandao26';
 // O GitHub às vezes erra a linguagem principal (ex.: scripts de apoio contam mais que o jogo).
 const linguagemCerta = {
   'voxel-defense': 'JavaScript',
+  'publicai-monitor-web': 'TypeScript',
 };
 
 const linguagens = {
@@ -166,6 +167,63 @@ function atualizarHud(progresso) {
   hudAtual.textContent = String(indice).padStart(2, '0');
   hudBarra.style.transform = `scaleX(${p})`;
 }
+
+/* Card aberto: um por vez, com vídeo e explicação */
+let aberto = null;
+let centralizar = (quadro) => {
+  quadro.scrollIntoView({ block: 'start', inline: 'center', behavior: 'instant' });
+  if (animar) ScrollTrigger.refresh(); // a altura da página mudou
+};
+
+function trocarTexto(botao, chave) {
+  botao.dataset.i18n = chave;
+  botao.textContent = t(chave, botao.textContent);
+}
+
+function tocar(quadro, ligar) {
+  const video = quadro.querySelector('video');
+  if (ligar) video.play().catch(() => {}); // o navegador pode bloquear: fica a capa
+  else video.pause();
+  const botao = quadro.querySelector('.detalhe__pausar');
+  const chave = ligar ? 'det.pausar' : 'det.tocar';
+  botao.classList.toggle('is-parado', !ligar);
+  botao.dataset.i18nAttr = `aria-label:${chave}`;
+  botao.setAttribute('aria-label', t(chave, botao.getAttribute('aria-label')));
+}
+
+function abrirQuadro(novo) {
+  const anterior = aberto;
+  const mudar = () => {
+    aberto = novo;
+    [anterior, novo].forEach((quadro) => {
+      if (!quadro) return;
+      const abre = quadro === novo;
+      const botao = quadro.querySelector('.quadro__abrir');
+      quadro.classList.toggle('is-aberto', abre);
+      quadro.querySelector('.detalhe').hidden = !abre;
+      botao.setAttribute('aria-expanded', String(abre));
+      trocarTexto(botao, abre ? 'det.fechar' : 'det.abrir');
+      tocar(quadro, abre && !reduzirMovimento);
+    });
+    centralizar(novo || anterior);
+    (novo || anterior).querySelector('.quadro__abrir').focus({ preventScroll: true });
+  };
+  if (!document.startViewTransition || reduzirMovimento) { mudar(); return; }
+  quadros.forEach((quadro, i) => { quadro.style.viewTransitionName = `quadro-${i}`; });
+  document.startViewTransition(mudar).finished.finally(() => {
+    quadros.forEach((quadro) => { quadro.style.viewTransitionName = ''; });
+  });
+}
+
+quadros.forEach((quadro) => {
+  quadro.querySelector('.quadro__abrir').addEventListener('click', () => abrirQuadro(quadro === aberto ? null : quadro));
+  quadro.querySelector('.detalhe__fechar').addEventListener('click', () => abrirQuadro(null));
+  quadro.querySelector('.detalhe__pausar').addEventListener('click', () => tocar(quadro, quadro.querySelector('video').paused));
+  quadro.querySelector('.detalhe__blocos').dataset.lenisPrevent = '';
+});
+document.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Escape' && aberto) abrirQuadro(null);
+});
 
 // Faixa de tecnologias: duplica o conteúdo para o laço ficar contínuo
 function prepararFaixa() {
@@ -417,7 +475,19 @@ function iniciarEfeitos() {
       });
     });
 
-    return () => atualizarHud(0);
+    // leva o card para o meio andando com a página, porque é ela que move o trilho
+    const centralizarNativo = centralizar;
+    centralizar = (quadro) => {
+      const { start, end } = andar.scrollTrigger;
+      const caixa = quadro.getBoundingClientRect();
+      const meio = caixa.left + caixa.width / 2 - trilho.getBoundingClientRect().left;
+      const parte = gsap.utils.clamp(0, 1, (meio - window.innerWidth / 2) / (distancia() || 1));
+      lenis.scrollTo(start + parte * (end - start), { immediate: true, force: true });
+      ScrollTrigger.update();
+      andar.scrollTrigger.getTween()?.progress(1);
+    };
+
+    return () => { atualizarHud(0); centralizar = centralizarNativo; };
   });
 
   mm.add('(max-width: 899px)', () => {
@@ -469,6 +539,7 @@ function iniciarEfeitos() {
     if (tituloContato) animarTituloContato();
     medirFaixas();
     ScrollTrigger.refresh();
+    if (aberto) centralizar(aberto);
   });
 
   /* Recalcula as posições quando fontes e imagens terminarem de carregar */

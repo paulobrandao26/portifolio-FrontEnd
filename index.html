@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Sans:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/portfolio.css?v=8">
+  <link rel="stylesheet" href="./assets/css/portfolio.css?v=9">
 
   <!-- Liga os efeitos só se o usuário não pediu menos movimento. Se o script de animação
        não carregar em 4s, os efeitos são desligados e o site aparece normal. -->
@@ -173,11 +173,45 @@
             <span class="quadro__num" aria-hidden="true">01</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/python.svg" alt=""><span data-lang>Python</span></p>
-              <h3 data-name>Assistente RAG de Parceiros</h3>
+              <h3 id="nome-assistente-parceiros-rag" data-name>Assistente RAG de Parceiros</h3>
               <p class="quadro__desc" data-desc data-i18n="proj.assistente-parceiros-rag">Assistente com IA que responde dúvidas de restaurantes parceiros sobre repasses, buscando nos documentos certos.</p>
+              <button class="quadro__abrir" id="abrir-assistente-parceiros-rag" type="button" aria-expanded="false" aria-controls="det-assistente-parceiros-rag" aria-labelledby="abrir-assistente-parceiros-rag nome-assistente-parceiros-rag" data-i18n="det.abrir">Ver detalhes</button>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/assistente-parceiros-rag" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://assistente-parceiros-rag.streamlit.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+              </div>
+            </div>
+            <div class="detalhe" id="det-assistente-parceiros-rag" hidden>
+              <div class="detalhe__video" style="background-image: url('./assets/video/assistente-parceiros-rag.webp')">
+                <video src="./assets/video/assistente-parceiros-rag.mp4" poster="./assets/video/assistente-parceiros-rag.webp" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <button class="detalhe__pausar" type="button" aria-label="Pausar vídeo" data-i18n-attr="aria-label:det.pausar"></button>
+              </div>
+              <div class="detalhe__blocos">
+                <section>
+                  <h4 data-i18n="det.faz">O que faz</h4>
+                  <p data-i18n="det.assistente-parceiros-rag.faz">O dono do restaurante pergunta com as palavras dele sobre repasses, Painel Financeiro e conciliação. A resposta sai de 3 artigos públicos e sempre mostra a fonte. É um projeto independente, não oficial.</p>
+                </section>
+                <section>
+                  <h4 data-i18n="det.como">Como funciona</h4>
+                  <ol>
+                    <li data-i18n="det.assistente-parceiros-rag.como1">A pessoa escreve a dúvida.</li>
+                    <li data-i18n="det.assistente-parceiros-rag.como2">A busca procura pelo sentido e pelas palavras exatas.</li>
+                    <li data-i18n="det.assistente-parceiros-rag.como3">Um segundo modelo escolhe os 4 melhores trechos.</li>
+                    <li data-i18n="det.assistente-parceiros-rag.como4">A IA responde só com esses trechos.</li>
+                  </ol>
+                </section>
+                <section>
+                  <h4 data-i18n="det.destaque">O que tem de especial</h4>
+                  <ul>
+                    <li data-i18n="det.assistente-parceiros-rag.destaque1">Se a resposta não está nos documentos, ele avisa em vez de inventar.</li>
+                    <li data-i18n="det.assistente-parceiros-rag.destaque2">Em 39 perguntas de teste, o trecho certo chegou à IA em 38.</li>
+                  </ul>
+                </section>
+                <section class="detalhe__tec">
+                  <h4 data-i18n="det.tec">Tecnologias</h4>
+                  <ul><li>Python</li><li>Streamlit</li><li>Sentence Transformers</li><li>BM25</li><li>Groq</li></ul>
+                </section>
+                <button class="botao botao--tinta detalhe__fechar" type="button" data-i18n="det.fechar">Fechar</button>
               </div>
             </div>
           </article>
@@ -186,11 +220,45 @@
             <span class="quadro__num" aria-hidden="true">02</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/typescript.svg" alt=""><span data-lang>TypeScript</span></p>
-              <h3 data-name>Site Loja Fit</h3>
+              <h3 id="nome-site-lojafit" data-name>Site Loja Fit</h3>
               <p class="quadro__desc" data-desc data-i18n="proj.site-lojafit">Loja virtual de produtos fitness.</p>
+              <button class="quadro__abrir" id="abrir-site-lojafit" type="button" aria-expanded="false" aria-controls="det-site-lojafit" aria-labelledby="abrir-site-lojafit nome-site-lojafit" data-i18n="det.abrir">Ver detalhes</button>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/Site-lojaFit" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://site-loja-fit-da-i2ideias.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+              </div>
+            </div>
+            <div class="detalhe" id="det-site-lojafit" hidden>
+              <div class="detalhe__video" style="background-image: url('./assets/video/site-lojafit.webp')">
+                <video src="./assets/video/site-lojafit.mp4" poster="./assets/video/site-lojafit.webp" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <button class="detalhe__pausar" type="button" aria-label="Pausar vídeo" data-i18n-attr="aria-label:det.pausar"></button>
+              </div>
+              <div class="detalhe__blocos">
+                <section>
+                  <h4 data-i18n="det.faz">O que faz</h4>
+                  <p data-i18n="det.site-lojafit.faz">Loja virtual de suplementos, acessórios e roupas de treino. A pessoa escolhe o produto, monta o carrinho e vai até o pagamento sem criar conta.</p>
+                </section>
+                <section>
+                  <h4 data-i18n="det.como">Como funciona</h4>
+                  <ol>
+                    <li data-i18n="det.site-lojafit.como1">A vitrine busca os produtos na API.</li>
+                    <li data-i18n="det.site-lojafit.como2">O carrinho calcula quantidades e total.</li>
+                    <li data-i18n="det.site-lojafit.como3">O endereço é preenchido sozinho pelo CEP.</li>
+                    <li data-i18n="det.site-lojafit.como4">O pagamento abre em uma sessão segura da Stripe.</li>
+                  </ol>
+                </section>
+                <section>
+                  <h4 data-i18n="det.destaque">O que tem de especial</h4>
+                  <ul>
+                    <li data-i18n="det.site-lojafit.destaque1">Tema claro e escuro, com a escolha salva.</li>
+                    <li data-i18n="det.site-lojafit.destaque2">O site conversa com uma API própria na Cloudflare, ligada ao banco Supabase.</li>
+                  </ul>
+                </section>
+                <section class="detalhe__tec">
+                  <h4 data-i18n="det.tec">Tecnologias</h4>
+                  <ul><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>GSAP</li><li>Stripe</li></ul>
+                </section>
+                <button class="botao botao--tinta detalhe__fechar" type="button" data-i18n="det.fechar">Fechar</button>
               </div>
             </div>
           </article>
@@ -199,11 +267,45 @@
             <span class="quadro__num" aria-hidden="true">03</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/python.svg" alt=""><span data-lang>Python</span></p>
-              <h3 data-name>Agente de Avaliações</h3>
+              <h3 id="nome-agente-avaliacoes" data-name>Agente de Avaliações</h3>
               <p class="quadro__desc" data-desc data-i18n="proj.agente-avaliacoes">Agente de IA que lê as avaliações de um restaurante de delivery, acha os problemas que se repetem e monta um plano de ação com fontes. LangChain, LangGraph e LangSmith.</p>
+              <button class="quadro__abrir" id="abrir-agente-avaliacoes" type="button" aria-expanded="false" aria-controls="det-agente-avaliacoes" aria-labelledby="abrir-agente-avaliacoes nome-agente-avaliacoes" data-i18n="det.abrir">Ver detalhes</button>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/agente-avaliacoes" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://agente-avaliacoes.streamlit.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+              </div>
+            </div>
+            <div class="detalhe" id="det-agente-avaliacoes" hidden>
+              <div class="detalhe__video" style="background-image: url('./assets/video/agente-avaliacoes.webp')">
+                <video src="./assets/video/agente-avaliacoes.mp4" poster="./assets/video/agente-avaliacoes.webp" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <button class="detalhe__pausar" type="button" aria-label="Pausar vídeo" data-i18n-attr="aria-label:det.pausar"></button>
+              </div>
+              <div class="detalhe__blocos">
+                <section>
+                  <h4 data-i18n="det.faz">O que faz</h4>
+                  <p data-i18n="det.agente-avaliacoes.faz">Lê as avaliações dos clientes de um restaurante, descobre os problemas que se repetem e monta um plano do que fazer. Também escreve rascunhos de resposta. Os dados do exemplo são inventados.</p>
+                </section>
+                <section>
+                  <h4 data-i18n="det.como">Como funciona</h4>
+                  <ol>
+                    <li data-i18n="det.agente-avaliacoes.como1">A IA marca o tema e o sentimento de cada comentário.</li>
+                    <li data-i18n="det.agente-avaliacoes.como2">O Python conta e acha padrões de dia, hora e data.</li>
+                    <li data-i18n="det.agente-avaliacoes.como3">A busca traz boas práticas de 8 artigos.</li>
+                    <li data-i18n="det.agente-avaliacoes.como4">O plano é montado e conferido antes de aparecer.</li>
+                  </ol>
+                </section>
+                <section>
+                  <h4 data-i18n="det.destaque">O que tem de especial</h4>
+                  <ul>
+                    <li data-i18n="det.agente-avaliacoes.destaque1">A IA entende o texto e o Python faz as contas, para os números não saírem errados.</li>
+                    <li data-i18n="det.agente-avaliacoes.destaque2">Acertou os temas de 190 das 200 avaliações do teste.</li>
+                  </ul>
+                </section>
+                <section class="detalhe__tec">
+                  <h4 data-i18n="det.tec">Tecnologias</h4>
+                  <ul><li>Python</li><li>LangChain</li><li>LangGraph</li><li>LangSmith</li><li>Groq</li><li>Streamlit</li></ul>
+                </section>
+                <button class="botao botao--tinta detalhe__fechar" type="button" data-i18n="det.fechar">Fechar</button>
               </div>
             </div>
           </article>
@@ -212,11 +314,45 @@
             <span class="quadro__num" aria-hidden="true">04</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/javascript.svg" alt=""><span data-lang>JavaScript</span></p>
-              <h3 data-name>PublicAI Monitor Web</h3>
+              <h3 id="nome-publicai-monitor-web" data-name>PublicAI Monitor Web</h3>
               <p class="quadro__desc" data-desc data-i18n="proj.publicai-monitor-web">Interface para acompanhar licitações públicas e encontrar oportunidades.</p>
+              <button class="quadro__abrir" id="abrir-publicai-monitor-web" type="button" aria-expanded="false" aria-controls="det-publicai-monitor-web" aria-labelledby="abrir-publicai-monitor-web nome-publicai-monitor-web" data-i18n="det.abrir">Ver detalhes</button>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/publicai-monitor-web" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://publicai-monitor-web.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+              </div>
+            </div>
+            <div class="detalhe" id="det-publicai-monitor-web" hidden>
+              <div class="detalhe__video" style="background-image: url('./assets/video/publicai-monitor-web.webp')">
+                <video src="./assets/video/publicai-monitor-web.mp4" poster="./assets/video/publicai-monitor-web.webp" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <button class="detalhe__pausar" type="button" aria-label="Pausar vídeo" data-i18n-attr="aria-label:det.pausar"></button>
+              </div>
+              <div class="detalhe__blocos">
+                <section>
+                  <h4 data-i18n="det.faz">O que faz</h4>
+                  <p data-i18n="det.publicai-monitor-web.faz">Ajuda empresas a achar licitações do governo. A pessoa digita o que vende e vê órgão, valor, prazo e uma nota de oportunidade dada pela IA.</p>
+                </section>
+                <section>
+                  <h4 data-i18n="det.como">Como funciona</h4>
+                  <ol>
+                    <li data-i18n="det.publicai-monitor-web.como1">A pessoa digita um produto ou serviço.</li>
+                    <li data-i18n="det.publicai-monitor-web.como2">O sistema busca no portal nacional de contratações (PNCP).</li>
+                    <li data-i18n="det.publicai-monitor-web.como3">A IA lê cada licitação, dá nota de 0 a 10 e explica o motivo.</li>
+                    <li data-i18n="det.publicai-monitor-web.como4">As abertas aparecem primeiro, da maior nota para a menor.</li>
+                  </ol>
+                </section>
+                <section>
+                  <h4 data-i18n="det.destaque">O que tem de especial</h4>
+                  <ul>
+                    <li data-i18n="det.publicai-monitor-web.destaque1">Os dados são públicos e vêm direto do governo.</li>
+                    <li data-i18n="det.publicai-monitor-web.destaque2">Se o servidor demora a acordar, a tela avisa em vez de parecer travada.</li>
+                  </ul>
+                </section>
+                <section class="detalhe__tec">
+                  <h4 data-i18n="det.tec">Tecnologias</h4>
+                  <ul><li>React 19</li><li>TypeScript</li><li>Vite</li><li>NestJS</li><li>Groq</li></ul>
+                </section>
+                <button class="botao botao--tinta detalhe__fechar" type="button" data-i18n="det.fechar">Fechar</button>
               </div>
             </div>
           </article>
@@ -225,11 +361,46 @@
             <span class="quadro__num" aria-hidden="true">05</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/python.svg" alt=""><span data-lang>Python</span></p>
-              <h3 data-name>Validade Certa</h3>
+              <h3 id="nome-alerta-validade" data-name>Validade Certa</h3>
               <p class="quadro__desc" data-desc data-i18n="proj.alerta-validade">Avisa o mercadinho sobre produtos vencidos ou perto de vencer. A IA lê a data de validade pela foto.</p>
+              <button class="quadro__abrir" id="abrir-alerta-validade" type="button" aria-expanded="false" aria-controls="det-alerta-validade" aria-labelledby="abrir-alerta-validade nome-alerta-validade" data-i18n="det.abrir">Ver detalhes</button>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/alerta-validade" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://alerta-validade.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+              </div>
+            </div>
+            <div class="detalhe" id="det-alerta-validade" hidden>
+              <div class="detalhe__video" style="background-image: url('./assets/video/alerta-validade.webp')">
+                <video src="./assets/video/alerta-validade.mp4" poster="./assets/video/alerta-validade.webp" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <button class="detalhe__pausar" type="button" aria-label="Pausar vídeo" data-i18n-attr="aria-label:det.pausar"></button>
+              </div>
+              <div class="detalhe__blocos">
+                <section>
+                  <h4 data-i18n="det.faz">O que faz</h4>
+                  <p data-i18n="det.alerta-validade.faz">Avisa o dono do mercadinho sobre o que já venceu e o que vence logo. O cadastro é por lote: uma caixa com 24 iogurtes da mesma data é um cadastro só.</p>
+                </section>
+                <section>
+                  <h4 data-i18n="det.como">Como funciona</h4>
+                  <ol>
+                    <li data-i18n="det.alerta-validade.como1">A pessoa fotografa ou digita a data de validade.</li>
+                    <li data-i18n="det.alerta-validade.como2">A IA lê a data na foto.</li>
+                    <li data-i18n="det.alerta-validade.como3">A pessoa confere e salva.</li>
+                    <li data-i18n="det.alerta-validade.como4">A lista mostra o que retirar e o que vender primeiro.</li>
+                  </ol>
+                </section>
+                <section>
+                  <h4 data-i18n="det.destaque">O que tem de especial</h4>
+                  <ul>
+                    <li data-i18n="det.alerta-validade.destaque1">Se uma IA cai ou acaba o limite grátis, outra assume.</li>
+                    <li data-i18n="det.alerta-validade.destaque2">A foto é apagada depois da leitura.</li>
+                    <li data-i18n="det.alerta-validade.destaque3">110 testes automáticos cuidam das regras.</li>
+                  </ul>
+                </section>
+                <section class="detalhe__tec">
+                  <h4 data-i18n="det.tec">Tecnologias</h4>
+                  <ul><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Gemini</li><li>Docker</li></ul>
+                </section>
+                <button class="botao botao--tinta detalhe__fechar" type="button" data-i18n="det.fechar">Fechar</button>
               </div>
             </div>
           </article>
@@ -238,11 +409,45 @@
             <span class="quadro__num" aria-hidden="true">06</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/javascript.svg" alt=""><span data-lang>JavaScript</span></p>
-              <h3 data-name>Voxel Defense</h3>
+              <h3 id="nome-voxel-defense" data-name>Voxel Defense</h3>
               <p class="quadro__desc" data-desc data-i18n="proj.voxel-defense">Jogo 3D de defesa de torre feito de cubinhos. Joga sozinho ou online com um amigo, no PC e no celular.</p>
+              <button class="quadro__abrir" id="abrir-voxel-defense" type="button" aria-expanded="false" aria-controls="det-voxel-defense" aria-labelledby="abrir-voxel-defense nome-voxel-defense" data-i18n="det.abrir">Ver detalhes</button>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/voxel-defense" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://tower-defense-voxel.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+              </div>
+            </div>
+            <div class="detalhe" id="det-voxel-defense" hidden>
+              <div class="detalhe__video" style="background-image: url('./assets/video/voxel-defense.webp')">
+                <video src="./assets/video/voxel-defense.mp4" poster="./assets/video/voxel-defense.webp" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <button class="detalhe__pausar" type="button" aria-label="Pausar vídeo" data-i18n-attr="aria-label:det.pausar"></button>
+              </div>
+              <div class="detalhe__blocos">
+                <section>
+                  <h4 data-i18n="det.faz">O que faz</h4>
+                  <p data-i18n="det.voxel-defense.faz">Jogo 3D no navegador em que você defende o castelo de ondas de monstros. Dá para jogar sozinho ou online com um amigo, no computador e no celular.</p>
+                </section>
+                <section>
+                  <h4 data-i18n="det.como">Como funciona</h4>
+                  <ol>
+                    <li data-i18n="det.voxel-defense.como1">Escolha o mapa: floresta, deserto, neve ou vulcão.</li>
+                    <li data-i18n="det.voxel-defense.como2">Coloque armas nas placas de pedra.</li>
+                    <li data-i18n="det.voxel-defense.como3">Ande com o herói, atire e jogue bombas.</li>
+                    <li data-i18n="det.voxel-defense.como4">A cada 5 ondas vem um chefão, em primeira pessoa.</li>
+                  </ol>
+                </section>
+                <section>
+                  <h4 data-i18n="det.destaque">O que tem de especial</h4>
+                  <ul>
+                    <li data-i18n="det.voxel-defense.destaque1">Abre direto no navegador, sem instalar nada.</li>
+                    <li data-i18n="det.voxel-defense.destaque2">No modo online, os dois jogadores se conectam por um link.</li>
+                  </ul>
+                </section>
+                <section class="detalhe__tec">
+                  <h4 data-i18n="det.tec">Tecnologias</h4>
+                  <ul><li>JavaScript</li><li>Three.js</li><li>PeerJS</li><li>Supabase</li></ul>
+                </section>
+                <button class="botao botao--tinta detalhe__fechar" type="button" data-i18n="det.fechar">Fechar</button>
               </div>
             </div>
           </article>
@@ -251,11 +456,45 @@
             <span class="quadro__num" aria-hidden="true">07</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/javascript.svg" alt=""><span data-lang>JavaScript</span></p>
-              <h3 data-name>Eixo Run</h3>
+              <h3 id="nome-site-corrida-de-rua" data-name>Eixo Run</h3>
               <p class="quadro__desc" data-desc data-i18n="proj.site-corrida-de-rua">Site de corrida de rua com inscrição online, pagamento e ranking.</p>
+              <button class="quadro__abrir" id="abrir-site-corrida-de-rua" type="button" aria-expanded="false" aria-controls="det-site-corrida-de-rua" aria-labelledby="abrir-site-corrida-de-rua nome-site-corrida-de-rua" data-i18n="det.abrir">Ver detalhes</button>
               <div class="quadro__acoes">
                 <a class="botao botao--tinta" data-github href="https://github.com/paulobrandao26/site-corrida-de-rua" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a class="botao botao--branco" data-i18n="proj.online" data-deploy href="https://site-corrida-de-rua.vercel.app" target="_blank" rel="noopener noreferrer">Ver online</a>
+              </div>
+            </div>
+            <div class="detalhe" id="det-site-corrida-de-rua" hidden>
+              <div class="detalhe__video" style="background-image: url('./assets/video/site-corrida-de-rua.webp')">
+                <video src="./assets/video/site-corrida-de-rua.mp4" poster="./assets/video/site-corrida-de-rua.webp" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <button class="detalhe__pausar" type="button" aria-label="Pausar vídeo" data-i18n-attr="aria-label:det.pausar"></button>
+              </div>
+              <div class="detalhe__blocos">
+                <section>
+                  <h4 data-i18n="det.faz">O que faz</h4>
+                  <p data-i18n="det.site-corrida-de-rua.faz">Site de uma corrida noturna de 5, 10 e 21 km. O atleta se inscreve, paga e aparece na lista de inscritos.</p>
+                </section>
+                <section>
+                  <h4 data-i18n="det.como">Como funciona</h4>
+                  <ol>
+                    <li data-i18n="det.site-corrida-de-rua.como1">O atleta escolhe a distância.</li>
+                    <li data-i18n="det.site-corrida-de-rua.como2">Preenche os dados, conferidos na hora.</li>
+                    <li data-i18n="det.site-corrida-de-rua.como3">Paga com cartão, PIX ou boleto no Mercado Pago.</li>
+                    <li data-i18n="det.site-corrida-de-rua.como4">O pagamento aprovado confirma a inscrição sozinho.</li>
+                  </ol>
+                </section>
+                <section>
+                  <h4 data-i18n="det.destaque">O que tem de especial</h4>
+                  <ul>
+                    <li data-i18n="det.site-corrida-de-rua.destaque1">O preço é definido no servidor, então ninguém muda o valor pelo navegador.</li>
+                    <li data-i18n="det.site-corrida-de-rua.destaque2">A lista pública mostra só o nome de quem já pagou.</li>
+                  </ul>
+                </section>
+                <section class="detalhe__tec">
+                  <h4 data-i18n="det.tec">Tecnologias</h4>
+                  <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Mercado Pago</li></ul>
+                </section>
+                <button class="botao botao--tinta detalhe__fechar" type="button" data-i18n="det.fechar">Fechar</button>
               </div>
             </div>
           </article>
@@ -315,10 +554,10 @@
     <a class="botao botao--branco" href="#hero" data-i18n="rodape.topo">Voltar ao topo</a>
   </footer>
 
-  <script src="./assets/js/i18n.js?v=5"></script>
+  <script src="./assets/js/i18n.js?v=6"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="./assets/js/script.js?v=7"></script>
+  <script src="./assets/js/script.js?v=8"></script>
 </body>
 </html>
