@@ -192,9 +192,17 @@ function tocar(quadro, ligar) {
   botao.setAttribute('aria-label', t(chave, botao.getAttribute('aria-label')));
 }
 
+function estaNaTela(quadro) {
+  const { top, bottom } = quadro.getBoundingClientRect();
+  return bottom > window.innerHeight / 3 && top < window.innerHeight; // uma sobra do card na borda não conta
+}
+
 function abrirQuadro(novo) {
   const mudar = () => {
     const anterior = aberto;
+    const alvo = novo || anterior;
+    if (!alvo) return;
+    const visivel = estaNaTela(alvo); // quem já rolou para longe não é puxado de volta
     aberto = novo;
     [anterior, novo].forEach((quadro) => {
       if (!quadro) return;
@@ -206,8 +214,10 @@ function abrirQuadro(novo) {
       trocarTexto(botao, abre ? 'det.fechar' : 'det.abrir');
       tocar(quadro, abre && !reduzirMovimento);
     });
-    const alvo = novo || anterior;
-    if (!alvo) return;
+    if (!visivel) {
+      if (animar) ScrollTrigger.refresh();
+      return;
+    }
     centralizar(alvo);
     alvo.querySelector('.quadro__abrir').focus({ preventScroll: true });
   };
@@ -541,11 +551,12 @@ function iniciarEfeitos() {
 
   /* Troca de idioma: refaz as palavras animadas e recalcula tamanhos */
   document.addEventListener('idioma', () => {
+    const recentralizar = aberto && estaNaTela(aberto);
     document.querySelectorAll('[data-palavras]').forEach(animarPalavras);
     if (tituloContato) animarTituloContato();
     medirFaixas();
     ScrollTrigger.refresh();
-    if (aberto) centralizar(aberto);
+    if (recentralizar) centralizar(aberto);
   });
 
   /* Recalcula as posições quando fontes e imagens terminarem de carregar */

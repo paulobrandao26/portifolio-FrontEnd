@@ -32,7 +32,7 @@
 
 html { scroll-behavior: smooth; }
 html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html.lenis { scroll-behavior: auto; } /* rolagem suave do CSS faz o ScrollTrigger medir errado */
 .lenis.lenis-stopped { overflow: hidden; }
 
 body {
@@ -559,7 +559,7 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
 @media (hover: hover) { .so-toque { display: none; } }
 
 /* ---------- Card aberto: vídeo em cima, explicação embaixo ---------- */
-.quadro { position: relative; min-width: 0; transition: none; }
+.quadro { position: relative; min-width: 0; }
 .quadro__abrir {
   align-self: flex-start;
   min-height: 44px;
