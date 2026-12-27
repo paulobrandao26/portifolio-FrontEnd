@@ -32,6 +32,7 @@ const linkSeguro = (url) => (/^https?:\/\//i.test(url || '') ? url : null);
 
 const nomesProjetos = {
   'agente-avaliacoes': 'Agente de Avaliações',
+  'equipe-autonoma': 'Devs Agentes',
   'publicai-monitor-web': 'PublicAI Monitor Web',
   'site-corrida-de-rua': 'Eixo Run',
   'alerta-validade': 'Validade Certa',

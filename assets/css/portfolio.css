@@ -518,6 +518,9 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
   letter-spacing: -0.02em;
 }
 .quadro__desc { font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
+.quadro__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.quadro__chips li { padding: 1px 10px; font-size: 0.78rem; font-weight: 700; color: var(--branco); background: var(--tinta); border-radius: 999px; }
+.trilho:has(.is-aberto) .quadro:not(.is-aberto) .quadro__chips { display: none; }
 .quadro__acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
 .quadro__acoes .botao { min-height: 36px; padding: 5px 14px; font-size: 0.82rem; }
 
@@ -689,10 +692,10 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
 .detalhe__fechar { min-height: 48px; margin: 16px; }
 
 @media (min-width: 900px) {
-  /* a soma das larguras não muda (7 cards de 320px), então a rolagem presa continua certa */
+  /* a soma das larguras não muda (8 cards de 320px), então a rolagem presa continua certa */
   .trilho { --aberto: min(1040px, 100vw - 2 * var(--margem)); }
   .quadro.is-aberto { flex-basis: var(--aberto); }
-  .trilho:has(.is-aberto) .quadro:not(.is-aberto) { flex-basis: calc((7 * 320px - var(--aberto)) / 6); }
+  .trilho:has(.is-aberto) .quadro:not(.is-aberto) { flex-basis: calc((8 * 320px - var(--aberto)) / 7); }
   .anim .projetos__pin:has(.is-aberto) :is(.projetos__cabeca, .hud) { display: none; }
   .anim .quadro.is-aberto { max-height: calc(100svh - 138px); }
 
