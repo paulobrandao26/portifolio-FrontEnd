@@ -520,6 +520,8 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
 .quadro__desc { font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
 .quadro__chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .quadro__chips li { padding: 1px 10px; font-size: 0.78rem; font-weight: 700; color: var(--branco); background: var(--tinta); border-radius: 999px; }
+/* no card escuro, etiqueta clara */
+.quadro:nth-child(6n + 6):not(.is-aberto) .quadro__chips li { color: var(--tinta); background: var(--branco); }
 .trilho:has(.is-aberto) .quadro:not(.is-aberto) .quadro__chips { display: none; }
 .quadro__acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
 .quadro__acoes .botao { min-height: 36px; padding: 5px 14px; font-size: 0.82rem; }
