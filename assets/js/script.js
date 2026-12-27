@@ -19,6 +19,7 @@ const USUARIO = 'paulobrandao26';
 const linguagemCerta = {
   'voxel-defense': 'JavaScript',
   'publicai-monitor-web': 'TypeScript',
+  'equipe-autonoma': 'Python',
 };
 
 const linguagens = {
@@ -82,7 +83,7 @@ function atualizarQuadro(quadro, repositorio) {
       quadro.querySelector('.quadro__acoes').append(deploy);
     }
     deploy.href = site;
-  } else {
+  } else if (deploy?.dataset.deploy !== 'fixo') { // "fixo": endereço escrito no HTML, não depende do GitHub
     deploy?.remove();
   }
 }
