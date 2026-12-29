@@ -18,6 +18,7 @@
       'nav.sobre': 'Sobre',
       'nav.projetos': 'Projetos',
       'nav.contato': 'Contato',
+      'lang.titulo': 'Idioma',
       'lang.label': 'Idioma do site',
 
       'hero.cargo': 'Desenvolvedor de Software',
@@ -179,6 +180,7 @@
       'nav.sobre': 'About',
       'nav.projetos': 'Projects',
       'nav.contato': 'Contact',
+      'lang.titulo': 'Language',
       'lang.label': 'Site language',
 
       'hero.cargo': 'Software Developer',
