@@ -34,6 +34,7 @@ const linkSeguro = (url) => (/^https?:\/\//i.test(url || '') ? url : null);
 const nomesProjetos = {
   'agente-avaliacoes': 'Agente de Avaliações',
   'equipe-autonoma': 'Devs Agentes',
+  'agente-whatsapp': 'Agente de WhatsApp',
   'publicai-monitor-web': 'PublicAI Monitor Web',
   'site-corrida-de-rua': 'Eixo Run',
   'alerta-validade': 'Validade Certa',
@@ -55,7 +56,8 @@ function atualizarQuadro(quadro, repositorio) {
   desc.dataset.i18n = t(`proj.${chave}`) ? `proj.${chave}` : 'proj.fallback';
   desc.textContent = t(desc.dataset.i18n, desc.textContent);
   const github = linkSeguro(repositorio.html_url);
-  if (github) quadro.querySelector('[data-github]').href = github;
+  const botaoGithub = quadro.querySelector('[data-github]'); // projeto com repositório privado não tem o botão
+  if (github && botaoGithub) botaoGithub.href = github;
 
   const lang = quadro.querySelector('[data-lang]');
   const linguagem = linguagemCerta[chave] || repositorio.language;

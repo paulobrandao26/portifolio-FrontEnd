@@ -217,8 +217,56 @@
             </div>
           </article>
 
-          <article class="quadro" data-repo="site-lojafit">
+          <article class="quadro" data-repo="agente-whatsapp">
             <span class="quadro__num" aria-hidden="true">02</span>
+            <div class="quadro__corpo">
+              <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/python.svg" alt=""><span data-lang>Python</span></p>
+              <h3 id="nome-agente-whatsapp" data-name>Agente de WhatsApp</h3>
+              <p class="quadro__desc" data-desc data-i18n="proj.agente-whatsapp">Robô de atendimento de um pet shop. Responde pelo documento da empresa e chama uma pessoa quando não sabe. Na conversa simulada, você faz o papel do cliente.</p>
+              <ul class="quadro__chips"><li>RAG</li><li>Python</li><li>Cloudflare</li><li>Workers AI</li></ul>
+              <button class="quadro__abrir" id="abrir-agente-whatsapp" type="button" aria-expanded="false" aria-controls="det-agente-whatsapp" aria-labelledby="abrir-agente-whatsapp nome-agente-whatsapp" data-i18n="det.abrir">Ver detalhes</button>
+              <div class="quadro__acoes">
+                <a class="botao botao--branco" data-i18n="proj.online" data-deploy="fixo" href="https://agente-whatsapp.paulobrandaohbb.workers.dev" target="_blank" rel="noopener noreferrer">Ver online</a>
+              </div>
+            </div>
+            <div class="detalhe" id="det-agente-whatsapp" hidden>
+              <div class="detalhe__video" style="background-image: url('./assets/video/agente-whatsapp.webp')">
+                <video src="./assets/video/agente-whatsapp.mp4" poster="./assets/video/agente-whatsapp.webp" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <button class="detalhe__pausar" type="button" aria-label="Pausar vídeo" data-i18n-attr="aria-label:det.pausar"></button>
+              </div>
+              <div class="detalhe__blocos">
+                <section>
+                  <h4 data-i18n="det.faz">O que faz</h4>
+                  <p data-i18n="det.agente-whatsapp.faz">O cliente pergunta pelo WhatsApp e o robô responde em poucas frases, só com o que está no documento da empresa. Aqui a conversa é simulada e o pet shop é fictício.</p>
+                </section>
+                <section>
+                  <h4 data-i18n="det.como">Como funciona</h4>
+                  <ol>
+                    <li data-i18n="det.agente-whatsapp.como1">A pessoa escreve, do jeito dela.</li>
+                    <li data-i18n="det.agente-whatsapp.como2">A busca (RAG) acha os trechos certos entre 90 assuntos.</li>
+                    <li data-i18n="det.agente-whatsapp.como3">A IA resume esses trechos em uma resposta curta.</li>
+                    <li data-i18n="det.agente-whatsapp.como4">O código confere a fonte e os números antes de enviar.</li>
+                  </ol>
+                </section>
+                <section>
+                  <h4 data-i18n="det.destaque">O que tem de especial</h4>
+                  <ul>
+                    <li data-i18n="det.agente-whatsapp.destaque1">Se ele não sabe, ou se o assunto é saúde, agenda ou nada a ver, chama uma pessoa e entrega um resumo da conversa.</li>
+                    <li data-i18n="det.agente-whatsapp.destaque2">Preço que não está no documento não chega ao cliente.</li>
+                    <li data-i18n="det.agente-whatsapp.destaque3">Em 24 perguntas de teste que não usei para ajustar o robô, ele acertou 22.</li>
+                  </ul>
+                </section>
+                <section class="detalhe__tec">
+                  <h4 data-i18n="det.tec">Tecnologias</h4>
+                  <ul><li>RAG</li><li>BM25</li><li>Reranker</li><li>gpt-oss</li><li>JSON Schema</li><li>Python</li><li>JavaScript</li><li>Cloudflare Workers</li><li>Workers AI</li><li>Durable Objects</li></ul>
+                </section>
+                <button class="botao botao--tinta detalhe__fechar" type="button" data-i18n="det.fechar">Fechar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="quadro" data-repo="site-lojafit">
+            <span class="quadro__num" aria-hidden="true">03</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/typescript.svg" alt=""><span data-lang>TypeScript</span></p>
               <h3 id="nome-site-lojafit" data-name>Site Loja Fit</h3>
@@ -266,7 +314,7 @@
           </article>
 
           <article class="quadro" data-repo="equipe-autonoma">
-            <span class="quadro__num" aria-hidden="true">03</span>
+            <span class="quadro__num" aria-hidden="true">04</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/python.svg" alt=""><span data-lang>Python</span></p>
               <h3 id="nome-equipe-autonoma" data-name>Devs Agentes</h3>
@@ -316,7 +364,7 @@
           </article>
 
           <article class="quadro" data-repo="agente-avaliacoes">
-            <span class="quadro__num" aria-hidden="true">04</span>
+            <span class="quadro__num" aria-hidden="true">05</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/python.svg" alt=""><span data-lang>Python</span></p>
               <h3 id="nome-agente-avaliacoes" data-name>Agente de Avaliações</h3>
@@ -364,7 +412,7 @@
           </article>
 
           <article class="quadro" data-repo="publicai-monitor-web">
-            <span class="quadro__num" aria-hidden="true">05</span>
+            <span class="quadro__num" aria-hidden="true">06</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/javascript.svg" alt=""><span data-lang>JavaScript</span></p>
               <h3 id="nome-publicai-monitor-web" data-name>PublicAI Monitor Web</h3>
@@ -412,7 +460,7 @@
           </article>
 
           <article class="quadro" data-repo="alerta-validade">
-            <span class="quadro__num" aria-hidden="true">06</span>
+            <span class="quadro__num" aria-hidden="true">07</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/python.svg" alt=""><span data-lang>Python</span></p>
               <h3 id="nome-alerta-validade" data-name>Validade Certa</h3>
@@ -461,7 +509,7 @@
           </article>
 
           <article class="quadro" data-repo="voxel-defense">
-            <span class="quadro__num" aria-hidden="true">07</span>
+            <span class="quadro__num" aria-hidden="true">08</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/javascript.svg" alt=""><span data-lang>JavaScript</span></p>
               <h3 id="nome-voxel-defense" data-name>Voxel Defense</h3>
@@ -509,7 +557,7 @@
           </article>
 
           <article class="quadro" data-repo="site-corrida-de-rua">
-            <span class="quadro__num" aria-hidden="true">08</span>
+            <span class="quadro__num" aria-hidden="true">09</span>
             <div class="quadro__corpo">
               <p class="quadro__lang"><img data-lang-icon src="./assets/icons/languages/javascript.svg" alt=""><span data-lang>JavaScript</span></p>
               <h3 id="nome-site-corrida-de-rua" data-name>Eixo Run</h3>
