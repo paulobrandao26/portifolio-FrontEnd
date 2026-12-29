@@ -20,9 +20,9 @@
       'nav.contato': 'Contato',
       'lang.label': 'Idioma do site',
 
-      'hero.cargo': 'Desenvolvedor Full Stack',
+      'hero.cargo': 'Desenvolvedor de Software',
       'hero.local': 'Recife, PE',
-      'hero.lead': 'Transformo ideias em aplicações web.',
+      'hero.lead': 'Crio agentes de IA e aplicações web. Uso IA no dia a dia e tenho noções de RAG.',
       'hero.verProjetos': 'Ver projetos',
       'hero.curriculo': 'Abrir currículo',
       'hero.alt': 'Ilustração em pixel art de Paulo Brandão programando em um notebook',
@@ -34,7 +34,7 @@
       'email.copiado': 'Copiado!',
 
       'sobre.titulo': 'Sobre mim',
-      'sobre.texto': 'Estudo Análise e Desenvolvimento de Sistemas e crio sites, aplicativos e projetos de automação. Gosto de entender o problema antes de escolher como resolvê-lo.',
+      'sobre.texto': 'Sou profissional de desenvolvimento de software e crio agentes de IA, sites, aplicativos e automações. Gosto de entender o problema antes de escolher como resolvê-lo.',
       'sobre.sites': 'Sites',
       'sobre.sitesEx': 'como a Loja Fit',
       'sobre.apps': 'Aplicativos',
@@ -181,9 +181,9 @@
       'nav.contato': 'Contact',
       'lang.label': 'Site language',
 
-      'hero.cargo': 'Full Stack Developer',
+      'hero.cargo': 'Software Developer',
       'hero.local': 'Recife, PE',
-      'hero.lead': 'I turn ideas into web applications.',
+      'hero.lead': 'I build AI agents and web apps. I use AI daily and know the basics of RAG.',
       'hero.verProjetos': 'View projects',
       'hero.curriculo': 'Open résumé',
       'hero.alt': 'Pixel art illustration of Paulo Brandão coding on a laptop',
@@ -195,7 +195,7 @@
       'email.copiado': 'Copied!',
 
       'sobre.titulo': 'About me',
-      'sobre.texto': 'I study Systems Analysis and Development and build websites, apps and automation projects. I like to understand the problem before choosing how to solve it.',
+      'sobre.texto': 'I am a software development professional who builds AI agents, websites, apps and automations. I like to understand the problem before choosing how to solve it.',
       'sobre.sites': 'Websites',
       'sobre.sitesEx': 'like Loja Fit',
       'sobre.apps': 'Apps',
