@@ -41,7 +41,7 @@
       'sobre.apps': 'Aplicativos',
       'sobre.appsEx': 'como o Validade Certa',
       'sobre.auto': 'Automação',
-      'sobre.autoEx': 'como o PublicAI Monitor',
+      'sobre.autoEx': 'como o Licitalvo',
       'sobre.fotoAlt': 'Foto de perfil de Paulo Brandão',
       'sobre.curriculo': 'Currículo',
 
@@ -203,7 +203,7 @@
       'sobre.apps': 'Apps',
       'sobre.appsEx': 'like Validade Certa',
       'sobre.auto': 'Automation',
-      'sobre.autoEx': 'like PublicAI Monitor',
+      'sobre.autoEx': 'like Licitalvo',
       'sobre.fotoAlt': 'Profile photo of Paulo Brandão',
       'sobre.curriculo': 'Résumé',
 

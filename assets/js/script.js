@@ -35,7 +35,7 @@ const nomesProjetos = {
   'agente-avaliacoes': 'Agente de Avaliações',
   'equipe-autonoma': 'Devs Agentes',
   'agente-whatsapp': 'Agente de WhatsApp',
-  'publicai-monitor-web': 'PublicAI Monitor Web',
+  'publicai-monitor-web': 'Licitalvo',
   'site-corrida-de-rua': 'Eixo Run',
   'alerta-validade': 'Validade Certa',
   'voxel-defense': 'Voxel Defense',
