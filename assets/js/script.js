@@ -73,6 +73,7 @@ function atualizarQuadro(quadro, repositorio) {
 
   let deploy = quadro.querySelector('[data-deploy]');
   const site = linkSeguro(repositorio.homepage);
+  if (deploy?.dataset.deploy === 'fixo') return; // "fixo": vale o endereço escrito no HTML, não o do GitHub
   if (site) {
     if (!deploy) {
       deploy = document.createElement('a');
@@ -85,7 +86,7 @@ function atualizarQuadro(quadro, repositorio) {
       quadro.querySelector('.quadro__acoes').append(deploy);
     }
     deploy.href = site;
-  } else if (deploy?.dataset.deploy !== 'fixo') { // "fixo": endereço escrito no HTML, não depende do GitHub
+  } else {
     deploy?.remove();
   }
 }
