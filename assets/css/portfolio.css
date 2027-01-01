@@ -315,10 +315,30 @@ ul { list-style: none; }
 /* ============================================================
    SOBRE: folha amarela que sobe por cima da abertura
    ============================================================ */
+/* ---------- Telas empilhadas: cada uma para no topo e a próxima sobe por cima ---------- */
+.tela { position: relative; z-index: 5; }
+.tela--sobre { display: flex; flex-direction: column; margin-top: -100svh; }
+.anim .tela {
+  position: sticky;
+  /* tela mais alta que a janela só para quando o fim dela aparece (--altura vem do script.js) */
+  top: min(0px, 100lvh - var(--altura, 0px));
+  min-height: 100lvh;
+  margin-bottom: var(--respiro, 0px); /* rolagem em que a tela fica parada, para dar tempo de ler */
+}
+.anim .tela--sobre { --respiro: 60svh; }
+.anim .projetos { --respiro: 30svh; }
+.anim .projetos__pin { padding-top: 84px; } /* o menu não cobre o título com a tela parada */
+.anim .tela--contato { position: relative; top: auto; background: var(--rosa); }
+.anim .tela:not(.tela--sobre) {
+  overflow: clip;
+  border-top: 3px solid var(--tinta);
+  border-radius: clamp(24px, 4vw, 40px) clamp(24px, 4vw, 40px) 0 0;
+}
+
 .sobre {
   position: relative;
   z-index: 5;
-  margin-top: -100svh;
+  flex: 1;
   min-height: 100svh;
   display: flex;
   align-items: center;
@@ -329,7 +349,7 @@ ul { list-style: none; }
 }
 /* Borda de cima em ondas de pixels (desenhadas no script.js); sem animação, fica a folha de cantos redondos */
 .ondas { display: none; }
-.anim .sobre { border-top: 0; border-radius: 0; }
+.anim .sobre { min-height: 0; border-top: 0; border-radius: 0; }
 .anim .ondas {
   display: block;
   position: absolute;
@@ -573,6 +593,7 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
     overflow: hidden;
   }
   .anim .projetos__cabeca { margin-bottom: 0; }
+  .anim .sobre { padding-block: 84px 28px; } /* cabe numa tela só, junto com a faixa */
   .anim .trilho {
     width: max-content;
     overflow: visible;
@@ -977,7 +998,7 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .hero-wrap { height: auto; }
   .hero { position: relative; }
-  .sobre { margin-top: 0; }
+  .tela--sobre { margin-top: 0; }
 }
 
 /* ============================================================

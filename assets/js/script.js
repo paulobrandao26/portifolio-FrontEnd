@@ -252,6 +252,7 @@ function prepararFaixa() {
     const copia = document.createElement('div');
     copia.style.display = 'contents';
     copia.setAttribute('aria-hidden', 'true');
+    trilho.innerHTML += `<div style="display:contents" aria-hidden="true">${trilho.innerHTML.repeat(3)}</div>`; // um conjunto só não enche telas largas
     copia.innerHTML = trilho.innerHTML;
     trilho.append(copia);
   });
@@ -374,13 +375,30 @@ function iniciarEfeitos() {
   gsap.ticker.add((tempo) => lenis.raf(tempo * 1000));
   gsap.ticker.lagSmoothing(0);
 
+  /* Telas empilhadas: a tela parada no topo engana a medida do navegador, então a posição de cada uma vem do ScrollTrigger */
+  const telas = [...document.querySelectorAll('.tela')].map((tela) => ({ tela, inicio: ScrollTrigger.create({ trigger: tela, start: 'top top', refreshPriority: -1 }) }));
+  const medirTelas = () => telas.forEach(({ tela }) => tela.style.setProperty('--altura', `${tela.offsetHeight}px`));
+  const vigiaTelas = new ResizeObserver(medirTelas);
+  telas.forEach(({ tela }) => vigiaTelas.observe(tela));
+  // foco do teclado numa tela já coberta: volta até ela aparecer
+  document.addEventListener('focusin', ({ target }) => {
+    const i = telas.findIndex(({ tela }) => tela.contains(target));
+    const proxima = telas[i + 1];
+    if (i < 0 || !proxima || !target.matches(':focus-visible')) return;
+    if (proxima.tela.getBoundingClientRect().top < target.getBoundingClientRect().bottom) {
+      lenis.scrollTo(proxima.inicio.start - window.innerHeight, { immediate: true });
+    }
+  });
+
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (evento) => {
       const id = link.getAttribute('href');
       const alvo = id.length > 1 ? document.querySelector(id) : null;
       if (!alvo) return;
       evento.preventDefault();
-      lenis.scrollTo(id === '#hero' ? 0 : alvo, { duration: 1.4 });
+      const dona = telas.find(({ tela }) => tela.contains(alvo));
+      const destino = dona ? dona.inicio.start + alvo.getBoundingClientRect().top - dona.tela.getBoundingClientRect().top : alvo;
+      lenis.scrollTo(id === '#hero' ? 0 : destino, { duration: 1.4 });
     });
   });
 
