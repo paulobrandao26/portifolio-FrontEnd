@@ -35,7 +35,7 @@
       'email.copiado': 'Copiado!',
 
       'sobre.titulo': 'Sobre mim',
-      'sobre.texto': 'Sou profissional de desenvolvimento de software e crio agentes de IA, sites, aplicativos e automações. Gosto de entender o problema antes de escolher como resolvê-lo.',
+      'sobre.texto': 'Sou profissional de *desenvolvimento de software* e crio *agentes de IA*, *sites*, *aplicativos* e *automações*. Gosto de entender o problema antes de escolher como resolvê-lo.',
       'sobre.sites': 'Sites',
       'sobre.sitesEx': 'como a Loja Fit',
       'sobre.apps': 'Aplicativos',
@@ -143,6 +143,7 @@
       'det.site-corrida-de-rua.destaque1': 'O preço é definido no servidor, então ninguém muda o valor pelo navegador.',
       'det.site-corrida-de-rua.destaque2': 'A lista pública mostra só o nome de quem já pagou.',
 
+      'fita.texto': 'Agentes de IA ✦ Software ✦ Web ✦ Automação ✦ ',
       'contato.titulo': 'Vamos conversar sobre seu próximo projeto.',
       'contato.linkedin': 'LinkedIn de Paulo Brandão',
       'contato.github': 'GitHub de Paulo Brandão',
@@ -197,7 +198,7 @@
       'email.copiado': 'Copied!',
 
       'sobre.titulo': 'About me',
-      'sobre.texto': 'I am a software development professional who builds AI agents, websites, apps and automations. I like to understand the problem before choosing how to solve it.',
+      'sobre.texto': 'I am a *software development* professional who builds *AI agents*, *websites*, *apps* and *automations*. I like to understand the problem before choosing how to solve it.',
       'sobre.sites': 'Websites',
       'sobre.sitesEx': 'like Loja Fit',
       'sobre.apps': 'Apps',
@@ -305,6 +306,7 @@
       'det.site-corrida-de-rua.destaque1': 'The price is set on the server, so nobody can change it in the browser.',
       'det.site-corrida-de-rua.destaque2': 'The public list shows only the names of people who have paid.',
 
+      'fita.texto': 'AI agents ✦ Software ✦ Web ✦ Automation ✦ ',
       'contato.titulo': 'Let’s talk about your next project.',
       'contato.linkedin': 'Paulo Brandão on LinkedIn',
       'contato.github': 'Paulo Brandão on GitHub',

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Sans:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/portfolio.css?v=13">
+  <link rel="stylesheet" href="./assets/css/portfolio.css?v=14">
 
   <!-- Liga os efeitos só se o usuário não pediu menos movimento. Se o script de animação
        não carregar em 4s, os efeitos são desligados e o site aparece normal. -->
@@ -75,7 +75,7 @@
               <span class="chip chip--amarelo" data-i18n="hero.local">Recife, PE</span>
             </p>
 
-            <h1 id="hero-title" class="hero__titulo">
+            <h1 id="hero-title" class="hero__titulo" aria-label="Paulo Brandão">
               <span class="linha"><span data-hero-linha>Paulo</span></span>
               <span class="linha"><span data-hero-linha>Brandão</span></span>
             </h1>
@@ -116,7 +116,7 @@
       <div class="sobre__miolo">
         <div class="sobre__conteudo">
         <h2 id="about-title" class="chip chip--branco sobre__titulo" data-reveal data-i18n="sobre.titulo">Sobre mim</h2>
-        <p class="sobre__texto" data-palavras data-i18n="sobre.texto">Sou profissional de desenvolvimento de software e crio agentes de IA, sites, aplicativos e automações. Gosto de entender o problema antes de escolher como resolvê-lo.</p>
+        <p class="sobre__texto" data-palavras data-i18n-rico data-i18n="sobre.texto">Sou profissional de <strong>desenvolvimento de software</strong> e crio <strong>agentes de IA</strong>, <strong>sites</strong>, <strong>aplicativos</strong> e <strong>automações</strong>. Gosto de entender o problema antes de escolher como resolvê-lo.</p>
 
         <ul class="minis">
           <li class="mini mini--rosa" data-reveal><b data-i18n="sobre.sites">Sites</b><span data-i18n="sobre.sitesEx">como a Loja Fit</span></li>
@@ -165,7 +165,7 @@
     <section id="projects" class="projetos" aria-labelledby="projects-title">
       <div class="projetos__pin">
         <div class="projetos__cabeca">
-          <h2 id="projects-title" class="projetos__titulo" data-desfoque data-i18n="proj.titulo">Projetos</h2>
+          <h2 id="projects-title" class="projetos__titulo" data-dissolver data-i18n="proj.titulo">Projetos</h2>
           <p class="projetos__dica"><span data-i18n="proj.dica">Alguns projetos que desenvolvi.</span> <span class="so-toque" data-i18n="proj.deslize">Deslize para o lado.</span></p>
         </div>
 
@@ -613,6 +613,24 @@
       </div>
     </section>
 
+    <!-- FITA: faixa ondulada com texto correndo por dentro (só enfeite) -->
+    <div class="fita" aria-hidden="true">
+      <svg viewBox="0 0 1440 340">
+        <path id="fita-caminho" d="M-60 190 C 180 20, 380 40, 620 160 S 1120 300, 1500 90"/>
+        <use href="#fita-caminho"/>
+        <text dominant-baseline="central"><textPath href="#fita-caminho" data-i18n="fita.texto">Agentes de IA ✦ Software ✦ Web ✦ Automação ✦ </textPath></text>
+      </svg>
+    </div>
+
+    <!-- Filtro que o título "Projetos" usa para se formar a partir de grãos -->
+    <svg class="filtro" width="0" height="0" aria-hidden="true">
+      <filter id="dissolver" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4"/>
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 0"/>
+        <feComposite in="SourceGraphic" operator="in"/>
+      </filter>
+    </svg>
+
     <!-- CONTATO -->
     <section id="contact" class="contato" aria-labelledby="contact-title">
       <div class="contato__miolo">
@@ -660,10 +678,10 @@
     <a class="botao botao--branco" href="#hero" data-i18n="rodape.topo">Voltar ao topo</a>
   </footer>
 
-  <script src="./assets/js/i18n.js?v=14"></script>
+  <script src="./assets/js/i18n.js?v=15"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="./assets/js/script.js?v=14"></script>
+  <script src="./assets/js/script.js?v=15"></script>
 </body>
 </html>

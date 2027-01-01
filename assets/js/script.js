@@ -325,6 +325,26 @@ function dividirComMascara(el) {
   return el.querySelectorAll('.palavra-mascara > span');
 }
 
+// Nome da abertura: uma letra por <span>, para cada uma esticar sozinha (o h1 tem aria-label)
+function dividirLetras(el) {
+  const letras = [...el.textContent].map((letra) => {
+    const span = document.createElement('span');
+    span.className = 'letra';
+    span.textContent = letra;
+    return span;
+  });
+  el.setAttribute('aria-hidden', 'true');
+  el.replaceChildren(...letras);
+}
+
+// Repete a frase até cobrir a fita inteira e devolve a largura de uma repetição
+const textoFita = document.querySelector('.fita textPath');
+const fraseFita = textoFita.textContent;
+function montarFita() {
+  textoFita.textContent = t('fita.texto', fraseFita).repeat(8);
+  return textoFita.parentNode.getComputedTextLength() / 8;
+}
+
 /* Copiar e-mail (funciona com ou sem animações) */
 const botaoEmail = document.querySelector('[data-copiar-email]');
 botaoEmail?.addEventListener('click', async () => {
@@ -371,6 +391,8 @@ function iniciarEfeitos() {
   });
 
   /* Abertura: entrada */
+  document.querySelectorAll('[data-hero-linha]').forEach(dividirLetras);
+  const letras = [...document.querySelectorAll('.letra')];
   const entrada = gsap.timeline({ defaults: { ease: 'power4.out' } });
   entrada
     .from('[data-hero-linha]', { yPercent: 112, duration: 1.2, stagger: 0.12 }, 0)
@@ -383,7 +405,10 @@ function iniciarEfeitos() {
     // os trechos de código aparecem aos poucos ao fundo
     .from('[data-codigo]', { autoAlpha: 0, duration: 1.4, stagger: 0.06, ease: 'power2.out' }, 0.5)
     // a anotação e o balão "oi" entram por último
-    .fromTo('[data-nota], [data-oi]', { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.7, stagger: 0.2, ease: 'back.out(2)' }, 1.5);
+    .fromTo('[data-nota], [data-oi]', { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.7, stagger: 0.2, ease: 'back.out(2)' }, 1.5)
+    // o nome estica letra por letra, como uma onda (no celular é o que mostra o efeito)
+    .set('.hero__titulo .linha', { overflow: 'visible' }, 1.3)
+    .to(letras, { keyframes: { scaleY: [1, 1.2, 1] }, duration: 0.7, stagger: 0.05, ease: 'sine.inOut' }, 1.3);
 
   /* Abertura: saída ao rolar (o nome se abre ao meio) */
   const saida = gsap.timeline({
@@ -405,20 +430,30 @@ function iniciarEfeitos() {
   function animarPalavras(paragrafo) {
     const antigo = tweensPalavras.get(paragrafo);
     if (antigo) { antigo.scrollTrigger?.kill(); antigo.kill(); }
-    const palavras = dividirPalavras(paragrafo);
-    tweensPalavras.set(paragrafo, gsap.fromTo(palavras, { opacity: 0.14 }, {
-      opacity: 1, stagger: 0.12, ease: 'none',
+    const palavras = [...dividirPalavras(paragrafo)];
+    const leitura = gsap.timeline({
+      defaults: { ease: 'none', duration: 0.5 },
       scrollTrigger: { trigger: paragrafo, start: 'top 82%', end: 'bottom 48%', scrub: true },
-    }));
+    });
+    palavras.forEach((palavra, i) => {
+      leitura.fromTo(palavra, { opacity: 0.14 }, { opacity: 1 }, i * 0.12);
+      // palavra-chave: a marca passa por trás dela, como um leitor de texto
+      const chave = palavra.querySelector('strong');
+      if (chave) leitura.fromTo(chave, { '--lido': '0%' }, { '--lido': '100%' }, i * 0.12 + 0.2);
+    });
+    tweensPalavras.set(paragrafo, leitura);
   }
   document.querySelectorAll('[data-palavras]').forEach(animarPalavras);
 
-  /* Títulos que saem do desfoque enquanto a seção chega */
-  gsap.utils.toArray('[data-desfoque]').forEach((el) => {
-    gsap.fromTo(el, { filter: 'blur(14px)', opacity: 0.15 }, {
-      filter: 'blur(0px)', opacity: 1, ease: 'none',
-      scrollTrigger: { trigger: el.closest('section') || el, start: 'top 85%', end: 'top 20%', scrub: true },
-    });
+  /* Título "Projetos": se forma a partir de grãos enquanto a seção chega */
+  const tituloProjetos = document.querySelector('[data-dissolver]');
+  const graos = document.querySelector('#dissolver feColorMatrix');
+  ScrollTrigger.create({
+    trigger: '#projects', start: 'top 85%', end: 'top 20%',
+    onUpdate: ({ progress }) => {
+      graos.setAttribute('values', `0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 ${-7 + 6 * progress}`);
+      tituloProjetos.style.filter = progress < 1 ? 'url(#dissolver)' : '';
+    },
   });
 
   /* Revelações simples */
@@ -468,6 +503,17 @@ function iniciarEfeitos() {
       const x = f.direcao === 1 ? -f.deslocamento : f.deslocamento - f.metade;
       f.trilho.style.transform = `translate3d(${x}px,0,0)`;
     });
+  });
+
+  /* Fita: o texto corre por dentro e acelera com a rolagem, só enquanto aparece na tela */
+  let passoFita = montarFita();
+  let andouFita = 0;
+  const fitaNaTela = ScrollTrigger.create({ trigger: '.fita', start: 'top bottom', end: 'bottom top', refreshPriority: -1 });
+  gsap.ticker.add((_tempo, delta) => {
+    if (!fitaNaTela.isActive || !passoFita) return;
+    const extra = Math.min(Math.abs(lenis.velocity || 0), 40) * 0.3;
+    andouFita = (andouFita + (1 + extra) * (delta / 16.67)) % passoFita;
+    textoFita.setAttribute('startOffset', andouFita - passoFita);
   });
 
   /* Projetos */
@@ -543,6 +589,19 @@ function iniciarEfeitos() {
       codigos.forEach((c) => { c.x(-dx * 70 * c.p); c.y(-dy * 45 * c.p); });
     });
 
+    // as letras do nome esticam perto do mouse
+    const abertura = document.querySelector('.hero');
+    const esticar = letras.map((letra) => gsap.quickTo(letra, 'scaleY', { duration: 0.4, ease: 'power3' }));
+    abertura.addEventListener('pointermove', (e) => {
+      if (entrada.isActive()) return;
+      const caixas = letras.map((letra) => letra.getBoundingClientRect());
+      caixas.forEach((r, i) => {
+        const distancia = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+        esticar[i](1 + 0.2 * Math.max(0, 1 - distancia / 170));
+      });
+    });
+    abertura.addEventListener('pointerleave', () => { if (!entrada.isActive()) esticar.forEach((mudar) => mudar(1)); });
+
     document.querySelectorAll('.hero .botao, .form .botao').forEach((botao) => {
       botao.addEventListener('pointermove', (e) => {
         const r = botao.getBoundingClientRect();
@@ -560,13 +619,17 @@ function iniciarEfeitos() {
     document.querySelectorAll('[data-palavras]').forEach(animarPalavras);
     if (tituloContato) animarTituloContato();
     medirFaixas();
+    passoFita = montarFita();
     ScrollTrigger.refresh();
     if (recentralizar) centralizar(aberto);
   });
 
+  /* A seção de projetos trava a tela e empurra o que vem depois: mede de cima para baixo */
+  ScrollTrigger.sort();
+
   /* Recalcula as posições quando fontes e imagens terminarem de carregar */
   window.addEventListener('load', () => ScrollTrigger.refresh());
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  document.fonts?.ready.then(() => { passoFita = montarFita(); ScrollTrigger.refresh(); });
 }
 
 if (animar) {
@@ -574,4 +637,6 @@ if (animar) {
 } else {
   if (!reduzirMovimento) prepararFaixa(); // a faixa corre por CSS
   ligarHudNativo();
+  montarFita();
+  document.addEventListener('idioma', montarFita);
 }

@@ -224,7 +224,7 @@ ul { list-style: none; }
 .hero__titulo {
   display: flex;
   flex-direction: column;
-  margin: 16px 0 14px;
+  margin: 22px 0 18px;
   font-family: var(--display);
   font-weight: 700;
   /* peso 700: "Brandão" ocupa 4,4x o tamanho da fonte (o 800 ocupa 6,6x) */
@@ -236,6 +236,9 @@ ul { list-style: none; }
 }
 .hero__titulo .linha { display: block; overflow: hidden; padding: 0 0.06em 0.1em 0; }
 .hero__titulo .linha > span { display: block; will-change: transform; }
+/* "Paulo" estica para cima e "Brandão" para baixo: um não invade o outro */
+.letra { display: inline-block; transform-origin: 50% 100%; }
+.linha:last-child .letra { transform-origin: 50% 0; }
 
 .hero__lead { max-width: 30ch; font-size: 1.05rem; font-weight: 500; }
 .hero__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
@@ -343,6 +346,13 @@ ul { list-style: none; }
   text-wrap: balance;
 }
 .sobre__texto .palavra { display: inline-block; white-space: pre; }
+/* Palavras-chave marcadas; --lido vai de 0% a 100% na rolagem */
+.sobre__texto strong {
+  padding: 0 0.14em;
+  margin: 0 -0.06em;
+  font-weight: inherit;
+  background: linear-gradient(var(--branco), var(--branco)) no-repeat 0 / var(--lido, 100%) 100%;
+}
 
 /* Mini cards */
 .minis {
@@ -736,8 +746,19 @@ html:not(.anim) [data-faixa="-1"] .faixa__trilho { animation-direction: reverse;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.contato__titulo .palavra-mascara { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; }
-.contato__titulo .palavra-mascara > span { display: inline-block; }
+.contato__titulo .palavra-mascara { display: inline-block; overflow: hidden; vertical-align: top; margin-bottom: 0.14em; }
+/* cada palavra num bloco, alternando claro e escuro */
+.contato__titulo .palavra-mascara:nth-child(even) > span { color: var(--branco); background: var(--tinta); }
+.contato__titulo .palavra-mascara > span { display: inline-block; padding: 0.14em 0.24em 0.18em; background: var(--branco); }
+
+/* ---------- Fita ondulada entre Projetos e Contato ---------- */
+.fita { position: relative; z-index: 5; overflow: hidden; background: var(--creme); }
+.fita svg { display: block; width: max(100%, 1100px); margin-left: 50%; transform: translateX(-50%); }
+/* o <use> repete o mesmo traço por cima, mais fino e laranja: sobra o contorno escuro */
+#fita-caminho { fill: none; stroke: var(--cor, var(--tinta)); stroke-width: var(--largura, 108); }
+.fita use { --cor: var(--destaque); --largura: 100; }
+.fita text { font-family: var(--display); font-weight: 800; font-size: 50px; letter-spacing: -0.02em; fill: var(--tinta); white-space: pre; }
+.filtro { position: absolute; }
 
 .contato__grade {
   display: grid;
