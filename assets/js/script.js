@@ -425,6 +425,51 @@ function iniciarEfeitos() {
     .fromTo('[data-hero-intro]', { opacity: 1, y: 0 }, { opacity: 0, y: -50, duration: 0.35, immediateRender: false }, 0)
     .fromTo('[data-nota], [data-oi]', { opacity: 1 }, { opacity: 0, duration: 0.25, immediateRender: false }, 0);
 
+  /* Abertura → Sobre: a segunda tela sobe em ondas de pixels que se desfazem na ponta.
+     O canvas tem 1 ponto por "pixelão" e o CSS amplia, então cada quadro custa pouco. */
+  const ondas = document.querySelector('.ondas');
+  const pincel = ondas.getContext('2d');
+  const LARANJA = 0xff2c6bff; // --destaque e --creme, na ordem ABGR do canvas
+  const CREME = 0xffe6eff4;
+  let lado = 0;
+  let graos = [];
+  function medirOndas() {
+    lado = window.innerWidth < 900 ? 8 : 12;
+    ondas.width = Math.ceil(window.innerWidth / lado);
+    ondas.height = Math.ceil((window.innerHeight * 0.55) / lado);
+    ondas.style.height = `${ondas.height * lado}px`;
+    graos = Array.from({ length: ondas.width * ondas.height }, Math.random);
+  }
+  medirOndas();
+  let larguraOndas = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === larguraOndas) return; // no celular, a barra do navegador some e volta ao rolar
+    larguraOndas = window.innerWidth;
+    medirOndas();
+  });
+  const subida = ScrollTrigger.create({ trigger: '.sobre', start: 'top bottom', end: 'top top' });
+  gsap.ticker.add((tempo) => {
+    if (!subida.isActive) return;
+    const { width, height } = ondas;
+    const p = subida.progress;
+    const forca = Math.min(1, p * 3); // começa rente, para não invadir a abertura parada
+    const quadro = pincel.createImageData(width, height);
+    const pontos = new Uint32Array(quadro.data.buffer);
+    for (let x = 0; x < width; x += 1) {
+      const d = (x * lado) / 100;
+      const frente = forca * (0.5 + 0.16 * Math.sin(d * 0.8 + tempo * 1.2) + 0.08 * Math.sin(d * 2.1 - tempo * 0.8));
+      const fundo = forca * (0.74 + 0.18 * Math.sin(d * 0.6 - tempo * 0.9 + 2));
+      for (let y = 0; y < height; y += 1) {
+        const i = y * width + x;
+        const altura = 1 - (y + 1) / height;
+        const grao = graos[i];
+        if (altura + grao * (0.2 + 0.4 * p) < frente) pontos[i] = LARANJA;
+        else if (altura + (1 - grao) * (0.4 + 0.5 * p) < fundo) pontos[i] = CREME;
+      }
+    }
+    pincel.putImageData(quadro, 0, 0);
+  });
+
   /* Sobre: as palavras se acendem uma a uma */
   const tweensPalavras = new Map();
   function animarPalavras(paragrafo) {
@@ -447,11 +492,11 @@ function iniciarEfeitos() {
 
   /* Título "Projetos": se forma a partir de grãos enquanto a seção chega */
   const tituloProjetos = document.querySelector('[data-dissolver]');
-  const graos = document.querySelector('#dissolver feColorMatrix');
+  const filtroGraos = document.querySelector('#dissolver feColorMatrix');
   ScrollTrigger.create({
     trigger: '#projects', start: 'top 85%', end: 'top 20%',
     onUpdate: ({ progress }) => {
-      graos.setAttribute('values', `0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 ${-7 + 6 * progress}`);
+      filtroGraos.setAttribute('values', `0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 ${-7 + 6 * progress}`);
       tituloProjetos.style.filter = progress < 1 ? 'url(#dissolver)' : '';
     },
   });

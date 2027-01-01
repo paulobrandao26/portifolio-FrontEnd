@@ -327,6 +327,18 @@ ul { list-style: none; }
   border-top: 3px solid var(--tinta);
   border-radius: clamp(24px, 4vw, 40px) clamp(24px, 4vw, 40px) 0 0;
 }
+/* Borda de cima em ondas de pixels (desenhadas no script.js); sem animação, fica a folha de cantos redondos */
+.ondas { display: none; }
+.anim .sobre { border-top: 0; border-radius: 0; }
+.anim .ondas {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: calc(100% - 1px);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
 .sobre__miolo {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
