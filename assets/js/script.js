@@ -20,6 +20,7 @@ const linguagemCerta = {
   'voxel-defense': 'JavaScript',
   'publicai-monitor-web': 'TypeScript',
   'equipe-autonoma': 'Python',
+  'agente-whatsapp': 'Python',
 };
 
 const linguagens = {
